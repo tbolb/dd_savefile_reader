@@ -713,7 +713,7 @@ impl EquipmentInfo {
             user_forger_name = get_equipment_field(&equipment_template, "UserForgerName");
 
             if user_forger_name.is_none() || user_forger_name == Some(" ".into()) {
-                user_forger_name = Some("Unknown".into());
+                user_forger_name = get_equipment_field(&equipment_template, "BaseForgerName");
             }
         }
         if let Some(equipment_template) = equipment_template.clone()
@@ -883,7 +883,7 @@ fn escape_csv(s: &str) -> String {
 }
 
 pub fn csv_header() -> &'static str {
-    "User Equipment Name,User Forger Name,Description,Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Hero Ability 1,Hero Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,Folder ID"
+    "Equipment Name,Forge Name,Description,Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Ability 1,Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,Folder ID"
 }
 
 #[derive(Debug, Clone)]
