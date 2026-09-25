@@ -727,6 +727,73 @@ impl EquipmentInfo {
     }
 }
 
+use std::fmt;
+
+impl fmt::Display for EquipmentInfo {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},\"{}\",\"{}\",\"{}\",{}",
+            self.damage_reduction_percentage[0], // Generic
+            self.damage_reduction_percentage[1], // Poison
+            self.damage_reduction_percentage[2], // Fire
+            self.damage_reduction_percentage[3], // Lightning
+            self.stat_modifiers[1],  // Hero Health
+            self.stat_modifiers[2],  // Hero Speed
+            self.stat_modifiers[3],  // Hero Damage
+            self.stat_modifiers[4],  // Hero Cast Rate
+            self.stat_modifiers[5],  // Hero Ability 1
+            self.stat_modifiers[6],  // Hero Ability 2
+            self.stat_modifiers[7],  // Tower Health
+            self.stat_modifiers[8],  // Tower Rate
+            self.stat_modifiers[9],  // Tower Damage
+            self.stat_modifiers[10],  // Tower Range
+            self.weapon_damage_bonus,
+            self.weapon_number_of_projectiles_bonus,
+            self.weapon_speed_of_projectiles_bonus,
+            self.weapon_additional_damage_type_index,
+            self.weapon_additional_damage_amount,
+            self.weapon_draw_scale_multiplier,
+            self.weapon_swing_speed_multiplier,
+            self.level,
+            self.stored_mana,
+            self.weapon_blocking_bonus,
+            self.weapon_alt_damage_bonus,
+            self.weapon_clip_ammo_bonus,
+            self.weapon_reload_speed_bonus,
+            self.weapon_knockback_bonus,
+            self.weapon_charge_speed_bonus,
+            self.weapon_shots_per_second_bonus,
+            self.name_index_quality_descriptor,
+            self.primary_color_set,
+            self.secondary_color_set,
+            self.max_equipment_level,
+            self.dropped_location_x,
+            self.dropped_location_y,
+            self.dropped_location_z,
+            self.is_locked,
+            self.manual_lr,
+            escape_csv(self.user_equipment_name.as_deref().unwrap_or("Unknown")),
+            escape_csv(self.user_forger_name.as_deref().unwrap_or("Unknown")),
+            escape_csv(self.description.as_deref().unwrap_or("Unknown")),
+            self.folder_id,
+        )
+    }
+}
+
+fn escape_csv(s: &str) -> String {
+    if s.contains(',') || s.contains('"') || s.contains('\n') {
+        format!("\"{}\"", s.replace('"', "\"\""))
+    } else {
+        s.to_string()
+    }
+}
+
+pub fn csv_header() -> &'static str {
+    "Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Hero Ability 1,Hero Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,User Equipment Name,User Forger Name,Description,Folder ID"
+}
+
+
 #[derive(Debug, Clone)]
 pub struct Hero {
     pub hero_info: HeroInfo,
