@@ -1,0 +1,74 @@
+my mm,
+
+itemids:
+    1882748154 984506776
+sml FA743870   9861AE3A  <- this one was present, so we use little endian.
+big 703874FA   3AAE6198
+
+hero stats are weird..
+setting them all to 0 and diffing shows clearly that 0's are encoded as:
+7f 00 00 00
+
+our mischief maker has the stats:
+
+-229 0 0 604
+-177 957
+999 999 569 999
+
+these are serialized as, 
+
+9affffff 7f000000 7f000000 db020000
+ceffffff 3c040000
+66040000 66040000 b8020000 66040000
+
+1 serializes to 80 00 00 00
+2 serializes to 81 00 00 00
+3 serializes to 82 00 00 00
+
+-1 serializes to 7e 00 00 00
+-2 serializes to 7d 00 00 00
+-3 serializes to 7c 00 00 00
+
+it seems like if we interperet the bytes in le as an i32, we can just subtract 127 and land on the right number?
+
+struct native LevelProgressInfo
+{
+    var string campaignTag;
+    var int difficultyMask;
+};
+
+struct native ItemBoxInfo
+{
+	var int StoredMana;
+	var int HighInfoStoredMana[3];
+};
+
+after an array of level progress info and one instance of itemboxinfo, all the equipments seem to come one by one!
+
+let's just try and seek to CDTTWA, then keep reading until we think we've hit the item box info. we can prolly just gamble for uppercase ascii things 
+
+
+	// Current Game Options
+	var OptionsInfo                         GameOptions;
+	// hero data
+	var array<HeroAndEquipment>             Heroes;
+	// Overall achievements
+	var AchievementInfo                     Achievements;
+	// Which cores unlocked
+	var CoreUnlockInfo                      Core_Info;
+	// Core Options
+	var CrystalCoreOptions                  Core_Options;
+	// Level Progress
+	var array<LevelProgressInfo>            Beaten_Levels;
+	var array<LevelProgressInfo>	        Unlocked_Levels;
+	// Mana
+	var ItemBoxInfo                         Item_Box;
+	// Equipment
+	var array<EquipmentSaveInfo>            Equipment;
+	var array<EquipmentSaveInfo>            Hero_Equipment;
+	var array<EquipmentSaveInfo>            Lobby_Equipment;
+	var array<ShopSetSaveInfo>              Shop_Sets;
+	var array<PlayerShopEntrySaveInfo>      Player_Shop_Entries;
+	var array<ItemFolder>                   ItemFolders;
+	var array<ItemFolder>                   LocalShopItemFolders;
+
