@@ -44,36 +44,6 @@ impl SaveFileDeserialize for f32 {
     }
 }
 
-impl<T, const N: usize> SaveFileDeserialize for [T; N]
-where
-    T: SaveFileDeserialize,
-{
-    fn deserialize<R: Read>(r: &mut R) -> Result<[T; N]> {
-        let mut arr: [MaybeUninit<T>; N] = unsafe { MaybeUninit::uninit().assume_init() };
-
-        for elem in &mut arr {
-            elem.write(T::deserialize(r)?);
-        }
-
-        // SAFETY: all elements were initialized
-        Ok(unsafe { std::mem::transmute_copy::<[MaybeUninit<T>; N], [T; N]>(&arr) })
-    }
-}
-
-impl<T> SaveFileDeserialize for Vec<T>
-where
-    T: SaveFileDeserialize,
-{
-    fn deserialize<R: Read>(r: &mut R) -> Result<Vec<T>> {
-        let size = usize::try_from(i32::deserialize(r)?)?;
-        let mut res = Vec::with_capacity(size);
-        for _ in 0..size {
-            res.push(T::deserialize(r)?);
-        }
-        Ok(res)
-    }
-}
-
 impl SaveFileDeserialize for Option<String> {
     fn deserialize<R: Read>(r: &mut R) -> Result<Self> {
         let size = i32::deserialize(r)?;
@@ -110,5 +80,41 @@ impl SaveFileDeserialize for Option<String> {
         } else {
             Some(s.to_string())
         })
+    }
+}
+
+impl<T, const N: usize> SaveFileDeserialize for [T; N]
+where
+    T: SaveFileDeserialize,
+{
+    fn deserialize<R: Read>(r: &mut R) -> Result<[T; N]> {
+        let mut arr: [MaybeUninit<T>; N] = unsafe { MaybeUninit::uninit().assume_init() };
+
+        for i in 0..arr.len() {
+            let (prev, next) = arr.split_at_mut(i);
+            let deserialized = T::deserialize(r).inspect_err(|_|
+                // SAFETY: These are always already initialized by previous loop iterations
+                prev.iter_mut()
+                    .for_each(|e| unsafe { e.assume_init_drop() }))?;
+            next[0].write(deserialized);
+        }
+
+        // SAFETY: All loop iterations must have passed meaning all deserialize was Ok meaning
+        // everything is initialized
+        Ok(unsafe { std::mem::transmute_copy::<[MaybeUninit<T>; N], [T; N]>(&arr) })
+    }
+}
+
+impl<T> SaveFileDeserialize for Vec<T>
+where
+    T: SaveFileDeserialize,
+{
+    fn deserialize<R: Read>(r: &mut R) -> Result<Vec<T>> {
+        let size = usize::try_from(i32::deserialize(r)?)?;
+        let mut res = Vec::with_capacity(size);
+        for _ in 0..size {
+            res.push(T::deserialize(r)?);
+        }
+        Ok(res)
     }
 }
