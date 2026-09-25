@@ -1006,6 +1006,21 @@ RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Spinner")
   UserEquipmentName=" "
   UserForgerName=" "
+HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7.SnowmanPet.Equipment_Familiar_snowmanpet'
+  AllowNameRandomization=false
+  EquipmentDescription="Ultimate snowball fighting champion!"
+  EquipmentName="Mini Snowman"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Dragon")
+RandomBaseNames[1]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Apophis")
+RandomBaseNames[2]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Devon")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Draco")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Fafnir")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ketu")
+RandomBaseNames[6]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lung")
+RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rahu")
+RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Yong")
+RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ryujin")
+  UserEquipmentName="Mini Snowman"
 HeroEquipment'Arabia_Weapons.Campaign.BoardswordStyle4_Boss'
   AllowNameRandomization=false
   BaseForgerName="Unknown"
@@ -2446,6 +2461,42 @@ HeroEquipment'DunDef_CDT_EmeraldCity.Equipment.Acc.AccessoryEquipment_EmeraldMas
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Emerald Mask")
   UserEquipmentName=" "
   UserForgerName=" "
+HeroEquipment'DunDef_CDT_Forge.Archetypes.HornPack1_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Maybe there's more to find"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Generic Random Item Name")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Unicorn Horn of the Forest"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Forge.Archetypes.HornPack2_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Maybe there's more to find"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Generic Random Item Name")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Rainbow Horn of the Tree"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Forge.Archetypes.HornPack3_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Maybe there's more to find"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Generic Random Item Name")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Golden Horn of the Mines"
+  UserForgerName=" "
 HeroEquipment'DunDef_CDT_Infested_Waters.Equipment.Huntress.HeroEquipment_WaterGun'
   AllowNameRandomization=false
   BaseForgerName="Unknown"
@@ -2487,6 +2538,14 @@ HeroEquipment'DunDef_CDT_Items.EmberBracers.AccesoryEquipment_EmberBracers'
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ember Bracers")
   UserEquipmentName=" "
   UserForgerName=" "
+HeroEquipment'DunDef_CDT_Items.EmberBracers.AccesoryEquipment_EmberBracers_Blue'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Infused with celestial energy"
+  EquipmentName="Celestial Bracers"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Celestial Bracers")
+  UserEquipmentName=" "
+  UserForgerName=" "
 HeroEquipment'DunDef_CDT_Items.Embermount_Flamethrower.HeroEquipment_Phoenix_Gun'
   AllowNameRandomization=false
   BaseForgerName="Unknown"
@@ -2510,6 +2569,14 @@ HeroEquipment'DunDef_CDT_Items.EmberQuill.AccesoryEquipment_EmberQuill'
   EquipmentDescription="Too hot to hold, but perfect for your cap!"
   EquipmentName="Ember Quill"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ember Quill")
+  UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Items.EmberQuill.AccesoryEquipment_EmberQuill_Blue'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A fallen feather of the Celestial Phoenix"
+  EquipmentName="Celestial Quill"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Celestial Quill")
   UserEquipmentName=" "
   UserForgerName=" "
 HeroEquipment'DunDef_CDT_Items.EmberSceptre.HeroEquipment_EmberSceptre'
@@ -2544,6 +2611,14 @@ HeroEquipment'DunDef_CDT_Items.PhoenixMask.AccessoryEquipment_Phoenix_Mask'
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Guise of Embers")
   UserEquipmentName=" "
   UserForgerName=" "
+HeroEquipment'DunDef_CDT_Items.PhoenixMask.AccessoryEquipment_Phoenix_Mask_BLue'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Become one with the celestial flame"
+  EquipmentName="Celestial Guise"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Celestial Guise")
+  UserEquipmentName=" "
+  UserForgerName=" "
 HeroEquipment'DunDef_CDT_Items.PiratePatch.AccesoryEquipment_BucBay_PiratePatch'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
@@ -2567,6 +2642,14 @@ HeroEquipment'DunDef_CDT_Items.SwordOfEmbers.HeroEquipment_SwordOfEmbers_LD'
   EquipmentName="Lava Sword"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lava Sword")
   UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'dundef_cdt_Lavaraggo.Equipment.Weapon.Squire.HeroEquipment_LavaSword'
+  AllowNameRandomization=false
+  BaseForgerName="Unknown"
+  EquipmentDescription="From 45 degrees, to 90, to 180, to 360, to 720, 1080, 1440, 1800, 2160, Boiling, Simmering."
+  EquipmentName="Lavabringer"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lavabringer")
+  UserEquipmentName="Lavabringer"
   UserForgerName=" "
 HeroEquipment'DunDef_CDT_LifeTree.Equipment.Acc.LifeTreeBracers.AccesoryEquipment_LifeTreeBracers'
   AllowNameRandomization=true
@@ -2742,6 +2825,136 @@ RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
   UserEquipmentName="Free-Range Organic Egg"
   UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Aquanos.Aquanos_Shard_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Kraken Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Aquanos.Aquanos_Shard_Equipment_Small'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Small Coal"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Small Kraken Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.CD.CD_Shard_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Old One's Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.CD.CD_Shard_Equipment_Small'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Small Coal"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Small Old One's Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Misty.Misty_Shard_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Spider Queen Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Misty.Misty_Shard_Equipment_Small'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Small Spider Queen Gem"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Small Spider Queen Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Moraggo.Moraggo_Shard_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Genie King's Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.Moraggo.Moraggo_Shard_Equipment_Small'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Small Coal"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Small Genie King's Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.SkyCity.SkyCity_Shard_Equipment'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Battlecruiser Gem"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_Returnia.Forge.Archetypes.SkyCity.SkyCity_Shard_Equipment_Small'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Collect all 5 gems and return to the Forge."
+  EquipmentName="Small Coal"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Small Battlecruiser Gem"
+  UserForgerName=" "
 HeroEquipment'DunDef_CDT_Returnia.Weapons.Gun.Equipment_Gun_Returnia'
   AllowNameRandomization=false
   BaseForgerName="Unknown"
@@ -2805,6 +3018,30 @@ HeroEquipment'DunDef_CDT_Returnia.Weapons.Sword.HeroEquipment_ReturniaSword_Star
   EquipmentName="Constellation Sword"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Constellation Sword")
   UserEquipmentName="Constellation Sword"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_RuthlessEquipment.AssaultPack.Apprentice.MagicStaffStyle1_AssaultPack_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Speak softly and carry this"
+  EquipmentName="Big Stick"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Big Stick")
+  UserEquipmentName="Big Stick"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_RuthlessEquipment.AssaultPack.Huntress.Crossbow_AssaultPack_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Give spiders a taste of their own medicine."
+  EquipmentName="Retribution"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Retribution")
+  UserEquipmentName="Retribution"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_RuthlessEquipment.AssaultPack.Squire.SquireBroadsword_AssaultPack_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A backhanded blade to wield with deadly speed."
+  EquipmentName="Katana"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Backstabber")
+  UserEquipmentName="Backstabber"
   UserForgerName=" "
 HeroEquipment'DunDef_CDT_RuthlessEquipment.Campaign.Accessories.AccessoryEquipment_GargoyleBracers_Ruthless'
   AllowNameRandomization=true
@@ -4472,7 +4709,7 @@ HeroEquipment'DunDef_CDT_RuthlessEquipment.WarpingCore.Sword.HeroEquipment_Etern
 HeroEquipment'DunDef_CDT_SilentNight.Equipment.Huntress.HeroEquipment_CaneLauncher'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Packs a powerful punch"
+  EquipmentDescription="Watch out, they're sharp"
   EquipmentName="Crossbow"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Grenade Launcher")
 RandomBaseNames[1]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Big Boy")
@@ -4489,7 +4726,7 @@ RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'DunDef_CDT_SilentNight.Equipment.Squire.HeroEquipment_IceSword'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Usable by Squire"
+  EquipmentDescription="Usable by Squire or Barbarian? You should start thinking about that."
   EquipmentName="Sword"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ice Pick")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystalline Sword")
@@ -4670,6 +4907,38 @@ HeroEquipment'DunDef_CDT_TavernIncursion.Equipment.Sword.HeroEquipment_TavernSwo
   EquipmentName="Calamity Blade"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Calamity Blade")
   UserEquipmentName=""
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_TBR2.Equipment.Accessories.Bracers.AccesoryEquipment_PristineBracers'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Don't let its looks deceive you, it's functional"
+  EquipmentName="Pristine Bracers"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pristine Bracers")
+  UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_TBR2.Equipment.Accessories.helmet.AccesoryEquipment_PristineHelmet'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="An ornamental piece that has yet to see combat"
+  EquipmentName="Pristine Helmet"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pristine Helmet")
+  UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_TBR2.Equipment.Accessories.Mask.AccessoryEquipment_PristineMask'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="This mask seems to be in pristine condition"
+  EquipmentName="Pristine Faceplate"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pristine Faceplate")
+  UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_TBR2.Equipment.Accessories.shield.AccesoryEquipment_PristineShield_Acc'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="Let's hope the shine doesn't wear off"
+  EquipmentName="Pristine Shield"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pristine Shield")
+  UserEquipmentName=" "
   UserForgerName=" "
 HeroEquipment'DunDef_CDT_TurkeyHunt.Equipment.TurkeyBracers.AccesoryEquipment_TurkeyBracers_Redux'
   AllowNameRandomization=true
@@ -5056,7 +5325,7 @@ HeroEquipment'DunDef_CDT_Update4.ShardWeaponDuplicates.New.HeroEquipment_Mushroo
 HeroEquipment'DunDef_CDT_Update5.BunnyWhiskers.AccessoryEquipment_BunnyWhiskers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="You can now eat carrots two times faster!"
   EquipmentName="Bunny Whiskers"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Bunny Whiskers")
   UserEquipmentName=" "
@@ -5064,7 +5333,7 @@ HeroEquipment'DunDef_CDT_Update5.BunnyWhiskers.AccessoryEquipment_BunnyWhiskers'
 HeroEquipment'DunDef_CDT_Update5.CatMask.AccessoryEquipment_CatMask'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Does not come with catlike reflexes."
   EquipmentName="Mask of Bast"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mask of Bast")
   UserEquipmentName=" "
@@ -5232,7 +5501,7 @@ RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_Brooch_CatBrooch'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="Cleopatra would approve."
   EquipmentName="Cat Brooch"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Cat Brooch")
   UserEquipmentName=" "
@@ -5240,7 +5509,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_Brooch_CatBrooch'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_Brooch_Omenak'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="All spikes, all the time."
   EquipmentName="Omenak Brooch"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Omenak Brooch")
   UserEquipmentName=" "
@@ -5256,7 +5525,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_BucBay_PirateHat'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_CatBracers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Bracers Accessory"
+  EquipmentDescription="Mess with the cat, you get the claws."
   EquipmentName="Cat Bracers"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Cat Bracers")
   UserEquipmentName=" "
@@ -5264,7 +5533,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_CatBracers'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_OmenakBracers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Bracers Accessory"
+  EquipmentDescription="It has a deep history, lost to time."
   EquipmentName="Omenak Bracers"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Omenak Bracers")
   UserEquipmentName=" "
@@ -5272,7 +5541,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_OmenakBracers'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccesoryEquipment_OmenakShield'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Shield Accessory"
+  EquipmentDescription="Pointy end their way!"
   EquipmentName="Omenak Shield"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Omenak Shield")
   UserEquipmentName=" "
@@ -5288,7 +5557,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccessoryEquipment_MagicHat'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccessoryEquipment_MagicMonocle'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask Accessory"
+  EquipmentDescription="You reckon this belonged to a cyclops?"
   EquipmentName="Magic Monocle"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Magic Monocle")
   UserEquipmentName=" "
@@ -5296,7 +5565,7 @@ HeroEquipment'DunDef_CDT_Update7.Acc.AccessoryEquipment_MagicMonocle'
 HeroEquipment'DunDef_CDT_Update7.Acc.AccessoryEquipment_OmenakMask'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="It's time to drop the mask."
   EquipmentName="Omenak Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Omenak Mask")
   UserEquipmentName=" "
@@ -5705,6 +5974,23 @@ RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Marcimus")
   UserEquipmentName="Stick Horse"
   UserForgerName=" "
+HeroEquipment'DunDef_CDT_Update9.Equipment.HalloweenHalberd.HeroEquipment_TBRHalberd'
+  AllowNameRandomization=false
+  BaseForgerName="Unknown"
+  EquipmentDescription="Unlike vampires, doesn't heal you when draining blood"
+  EquipmentName="Vampire Halberd"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Gunblade")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lionheart")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Punisher")
+RandomBaseNames[3]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Stoic Revolver")
+RandomBaseNames[4]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Blastbane")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Caliber Cutter")
+RandomBaseNames[6]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pistol Whip")
+RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Broken Vow")
+RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Shattered Trust")
+RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Marcimus")
+  UserEquipmentName="Vampire Halberd"
+  UserForgerName=" "
 HeroEquipment'DunDef_CDT_Update9.Equipment.HalloweenSword.HeroEquipment_HalloweenSword'
   AllowNameRandomization=false
   BaseForgerName="Unknown"
@@ -5853,6 +6139,201 @@ HeroEquipment'DunDef_CDT_WarpingCore.Equipment.Accessory.Mask.AccessoryEquipment
   EquipmentName="Zamira Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Zamira Mask")
   UserEquipmentName=" "
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Arcane'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Gift of Knowledge"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Arcane_hard'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Lesser Knowledge"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Arcane_insane'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Knowledge"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Arcane_Medium'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Ignornace"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Arcane_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Greater Gift of Knowledge"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Infested'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Gift of Patience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Infested_hard'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Lesser Patience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Infested_insane'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Patience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Infested_Medium'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Impatience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Infested_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Greater Gift of Patience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Omenak'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Gift of Resilience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Omenak_hard'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Lack Of Resilience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Omenak_insane'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Resilience"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Omenak_Medium'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Weakness"
+  UserForgerName=" "
+HeroEquipment'DunDef_CDT_WarpingCore.Forge.ZamirasGift.ZamirasGift_Equipment_Omenak_Ruthless'
+  AllowNameRandomization=true
+  BaseForgerName="Unknown"
+  EquipmentDescription="A gift from Zamira, Collect them all and someone may appear..."
+  EquipmentName="Boots Base"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Boots")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Shoes")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Cleats")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Greaves")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Stompers")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mail Savattes")
+  UserEquipmentName="Zamira's Greater Gift of Resilience"
   UserForgerName=" "
 HeroEquipment'DunDef_CDT_WinterWonderland2.CoalPet.Coal_Radioactive_Equipment'
   AllowNameRandomization=true
@@ -6510,7 +6991,7 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Bracers.AccesoryEquipment_CrystalBracers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Bracers Accessory"
+  EquipmentDescription="It ain't about the\\nba-bling, ba-bling."
   EquipmentName="Bracer"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystal Bracers")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystalforged Shredders")
@@ -6519,7 +7000,7 @@ RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Bracers.AccesoryEquipment_PalantirBracers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Bracers Accessory"
+  EquipmentDescription="It aint a ring, but it's close enough."
   EquipmentName="Bracer"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Bracers of Annatar")
   UserEquipmentName=" "
@@ -6582,14 +7063,14 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Hats.AccesoryEquipment_Brooch_Palantir'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="A crown fitting for a dark lord."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Brooch of Annatar")
   UserEquipmentName=" "
   UserForgerName=" "
 HeroEquipment'DunDefAccessories.Hats.AccesoryEquipment_CrystalFeather'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="Light as a feather."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystal Plume")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystalline Feather")
   UserEquipmentName=" "
@@ -6687,7 +7168,7 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Masks.AccessoryEquipment_CrystalMask'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Do these come with a prescription?"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystal Mask")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystalforged Mask")
   UserEquipmentName=" "
@@ -6848,7 +7329,7 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Masks.AccessoryEquipment_PalantirMask'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Now the orcs can't see your fear."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mask of Annatar")
   UserEquipmentName=" "
   UserForgerName=" "
@@ -7005,7 +7486,7 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Shields.AccesoryEquipment_CrystalBuckler'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Shield Accessory"
+  EquipmentDescription="In case of emergency, break the crystal!"
   EquipmentName="Buckler02"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystal Shield")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Crystalforged Heater")
@@ -7014,7 +7495,7 @@ RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 HeroEquipment'DunDefAccessories.Shields.AccesoryEquipment_PalantirShield'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Shield Accessory"
+  EquipmentDescription="You think this would stop a demon?"
   EquipmentName="Buckler01"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Shield of Annatar")
   UserEquipmentName=" "
@@ -8877,7 +9358,7 @@ RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'Halloween_Accessories.Archetypes.AccesoryEquipment_PirateHat'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Hat Accessory"
+  EquipmentDescription="Look at me, I am the captain now."
   EquipmentName="Pirate Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pirate Hat")
   UserEquipmentName=" "
@@ -8885,7 +9366,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccesoryEquipment_PirateHat'
 HeroEquipment'Halloween_Accessories.Archetypes.AccesoryEquipment_WitchHat'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Hat Accessory"
+  EquipmentDescription="Which hat is this?"
   EquipmentName="Witch Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Witch Hat")
   UserEquipmentName=" "
@@ -8893,7 +9374,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccesoryEquipment_WitchHat'
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask01'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Keep the bloodsucking to a minimum please."
   EquipmentName="Etherian Vampire Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Etherian Vampire Mask")
   UserEquipmentName=" "
@@ -8901,7 +9382,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask0
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask02'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="I sure hope lightning won't strike me."
   EquipmentName="Frank's Monster Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Frank's Monster Mask")
   UserEquipmentName=" "
@@ -8909,7 +9390,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask0
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask03'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="What's your favorite scary movie?"
   EquipmentName="Ghost Face Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ghost Face Mask")
   UserEquipmentName=" "
@@ -8917,7 +9398,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask0
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask04'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="How did you know I was Canadian?"
   EquipmentName="Slasher's Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Slasher's Mask")
   UserEquipmentName=" "
@@ -8925,7 +9406,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask0
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask05'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Makes for a delicious soup."
   EquipmentName="Pumpkin Head Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Pumpkin Head Mask")
   UserEquipmentName=" "
@@ -8933,7 +9414,7 @@ HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask0
 HeroEquipment'Halloween_Accessories.Archetypes.AccessoryEquipment_HalloweenMask06'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Be careful of a full moon!"
   EquipmentName="Wolf's Head Mask"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Wolf's Head Mask")
   UserEquipmentName=" "
@@ -9629,14 +10110,14 @@ RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'Thanksgiving_Accessories.AccesoryEquipment_Brooch_Thanksgiving'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="Have you heard of the Mandela effect?"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Defender's Cornucopia")
   UserEquipmentName=" "
   UserForgerName=" "
 HeroEquipment'Thanksgiving_Accessories.AccesoryEquipment_HeadDress'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="A headdress fit for a chief!"
   EquipmentName="Party Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Defender's Headdress")
   UserEquipmentName=" "
@@ -9644,7 +10125,7 @@ HeroEquipment'Thanksgiving_Accessories.AccesoryEquipment_HeadDress'
 HeroEquipment'Thanksgiving_Accessories.AccesoryEquipment_TurkeyShield'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Shield Accessory"
+  EquipmentDescription="Who took all the time to paint this?"
   EquipmentName="Buckler01"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Gobbler Shield")
   UserEquipmentName=" "
@@ -9652,7 +10133,7 @@ HeroEquipment'Thanksgiving_Accessories.AccesoryEquipment_TurkeyShield'
 HeroEquipment'Thanksgiving_Accessories.AccessoryEquipment_TurkeyMask'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Don't let it's stoic face deceive you."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Turkey Mask")
   UserEquipmentName=" "
   UserForgerName=" "
@@ -9718,7 +10199,7 @@ RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'Valentine_Accessories.Archetypes.AccesoryEquipment_Bow'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Hat Accessory"
+  EquipmentDescription="Getting dolled up for a night of defending."
   EquipmentName="Bow"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Bow")
   UserEquipmentName=" "
@@ -9726,7 +10207,7 @@ HeroEquipment'Valentine_Accessories.Archetypes.AccesoryEquipment_Bow'
 HeroEquipment'Valentine_Accessories.Archetypes.AccesoryEquipment_TopHat'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Hat Accessory"
+  EquipmentDescription="Defending Etheria must be done in style."
   EquipmentName="Pirate Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Top Hat")
   UserEquipmentName=" "
@@ -9734,7 +10215,7 @@ HeroEquipment'Valentine_Accessories.Archetypes.AccesoryEquipment_TopHat'
 HeroEquipment'WW2Assets.Equipment.AccesoryEquipment_AntlerHat'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="Deer to be different."
   EquipmentName="Party Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rudolph's Spare Antlers")
   UserEquipmentName=" "
@@ -9742,7 +10223,7 @@ HeroEquipment'WW2Assets.Equipment.AccesoryEquipment_AntlerHat'
 HeroEquipment'WW2Assets.Equipment.AccesoryEquipment_LightBracers'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Bracers Accessory"
+  EquipmentDescription="Who knew decorating a tree would be this difficult?"
   EquipmentName="Bracer"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Spare Christmas Lights")
   UserEquipmentName=" "
@@ -9750,7 +10231,7 @@ HeroEquipment'WW2Assets.Equipment.AccesoryEquipment_LightBracers'
 HeroEquipment'WW2Assets.Equipment.AccessoryEquipment_Nose'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Wearing this will exclude you from the reindeer games."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rudolph's Spare Nose")
   UserEquipmentName=" "
   UserForgerName=" "
@@ -9799,7 +10280,7 @@ RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 HeroEquipment'Xmas_Accessories.Archetypes.AccesoryEquipment_SantaHat'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Brooch Accessory"
+  EquipmentDescription="Last Christmas I gave you my...hat?"
   EquipmentName="Party Hat"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Santa Hat")
   UserEquipmentName=" "
@@ -9807,7 +10288,7 @@ HeroEquipment'Xmas_Accessories.Archetypes.AccesoryEquipment_SantaHat'
 HeroEquipment'Xmas_Accessories.Archetypes.AccessoryEquipment_SantaBeard'
   AllowNameRandomization=true
   BaseForgerName="Unknown"
-  EquipmentDescription="Mask"
+  EquipmentDescription="Keeps your face warm... and itchy."
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Santa Beard")
   UserEquipmentName=" "
   UserForgerName=" "
@@ -9859,6 +10340,11 @@ HeroEquipment_Familiar_Melee'BossPets.OldOne.Equipment_familiar_OldOne'
   EquipmentDescription="Maybe with proper care it won't turn evil..."
   EquipmentName="Baby Old One"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Giraffe on Treadmill")
+HeroEquipment_Familiar_Melee'BossPets.OldOne.Equipment_familiar_OldOne_Treadmill'
+  AllowNameRandomization=false
+  EquipmentDescription="Trying to slim down a tad"
+  EquipmentName="Baby Old One on Treadmill"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Baby Old One on Treadmill")
 HeroEquipment_Familiar_Melee'CDT_Diamond_Question.Equipment_familiar_CDTDiamond_q'
   AllowNameRandomization=false
   EquipmentDescription="Diamonds are forever..."
@@ -9892,6 +10378,10 @@ HeroEquipment_Familiar_Melee'CDT_PlumpBoii.Equipment_Familiar_Plumpboii'
   EquipmentDescription="Full of Christmas spirit."
   EquipmentName="Basic Familiar"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Christmas Nesso")
+HeroEquipment_Familiar_Melee'CDT_SharkPet.Equipment_Familiar_SharkPet'
+  EquipmentDescription="<color:255,168,150>Trans</color> Bytes of love"
+  EquipmentName="Sharky"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Sharky")
 HeroEquipment_Familiar_Melee'CDT_SharkPet.Equipment_Familiar_SharkPet_Event'
   EquipmentDescription="Knocks some Christmas spirit into its foes."
   EquipmentName="Basic Familiar"
@@ -10014,6 +10504,12 @@ HeroEquipment_Familiar_Melee'DunDef_CDT_Spook3.FlyingPumpkin.HeroEquipment_Famil
   EquipmentName="Flying Pumpkin"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Flying Pumpkin")
   UserEquipmentName="Flying Pumpkin"
+HeroEquipment_Familiar_Melee'DunDef_CDT_TBR2.Equipment.SoupBaby.HeroEquipment_Familar_SoupBaby'
+  AllowNameRandomization=false
+  EquipmentDescription="Ew... what a yucky soup!"
+  EquipmentName="Soup Baby"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Soup Baby")
+  UserEquipmentName="Soup Baby"
 HeroEquipment_Familiar_Melee'DunDef_CDT_Update3.WaterTurtle.Equipment_Familiar_WaterTurtleFam'
   AllowNameRandomization=false
   EquipmentDescription="Sea turtle. Sea turtle run."
@@ -10089,7 +10585,8 @@ HeroEquipment_Familiar_Melee'DunDef_CDT_Update7_Event_Items.Diamond.Equipment_fa
   EquipmentName="Love Machine Magicite"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Love Machine Magicite")
 HeroEquipment_Familiar_Melee'DunDef_CDT_Update7_Event_Items.EventMrPeckers.Equipment_Familiar_ColorizedMrPeckers'
-  EquipmentDescription="Give a hoot, read a book"
+  BaseForgerName="<color:255, 0, 0>P<color/><color: 255, 127, 0>o<color/><color: 255, 255, 0>l<color/><color: 0, 255, 0>l<color/><color: 0,140,255>y<color/>"
+  EquipmentDescription="<color:0,130,0>Friendship between a <color:10,-10,10>mimic<color:0,130,0> and a <color:10,-10,10>nerd"
   EquipmentName="Chicken"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Event Owl")
 HeroEquipment_Familiar_Melee'DunDef_CDT_Update7_Event_Items.RainbowChromaticGemstone.Equipment_Familiar_Chromatic_Gemstone_Rainbow'
@@ -10141,6 +10638,11 @@ RandomBaseNames[4]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 RandomBaseNames[5]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Risk")
 RandomBaseNames[6]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Luck")
   UserEquipmentName=" Ice Cube"
+HeroEquipment_Familiar_Melee'DunDef_SpookyPirateBase.Equipment.Eye.Equipment_Familiar_Eye_Treadmill'
+  AllowNameRandomization=false
+  EquipmentDescription="Do eyeballs even exercice?"
+  EquipmentName="Eyeball on Treadmill"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eyeball on Treadmill")
 HeroEquipment_Familiar_Melee'DunDef_SpookyPirateBase.Equipment.TreadmillPirate.Equipment_Familiar_PumpkinPirate'
   AllowNameRandomization=false
   EquipmentDescription="Forever walking the plank with a pumpkin head"
@@ -10232,6 +10734,11 @@ HeroEquipment_Familiar_Melee'WW2Assets.Equipment.Familiars.NutCracker.HeroEquipm
   EquipmentName="Nut Cracker"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Nut Cracker")
   UserEquipmentName="Nut Cracker"
+HeroEquipment_Familiar_Melee_TowerScaling'DunDef_CDT_SilentNight.Equipment.Familiar.jitb.HeroEquipment_Familiar_JITB'
+  AllowNameRandomization=false
+  EquipmentDescription="Pop goes the Weasel!"
+  EquipmentName="Jack-in-the-Box"
+  UserEquipmentName="Jack-in-the-Box"
 HeroEquipment_Familiar_Melee_TowerScaling'towerpets.Jester.HeroEquipment_Familar_BoxingGlove'
   AllowNameRandomization=false
   EquipmentDescription="TBD"
@@ -10358,6 +10865,11 @@ RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Zanna")
 RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ophelia")
   UserEquipmentName="Zamira The Enchantress"
+HeroEquipment_Familiar_TADPS'DunDef_CDT_Reindeer.Equipment_Familiar_Reindeer_Switcher'
+  AllowNameRandomization=false
+  EquipmentDescription="Ready for the Reindeer Games! "
+  EquipmentName="Reindeer"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Reindeer")
 HeroEquipment_Familiar_TowerBooster'BossPets.Polybus.EquipmentGuardianHuntress_Poly'
   EquipmentDescription="Your very own Polybius Machine. This version increases nearby Defense's attack rate."
   EquipmentName="Guardian"
@@ -10416,6 +10928,10 @@ HeroEquipment_Familiar_TowerHealer'DunDefEquipment_TF2.Equipment_Familiar_Engine
   EquipmentDescription="Heals needy Defenses over an area, but drains your Mana."
   EquipmentName="Basic Familiar"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Engineer")
+HeroEquipment_Familiar_WithProjectileAI'CDT_DuckPet.Archetype.Equipment_Familiar_Duckpet'
+  EquipmentDescription="Quack!"
+  EquipmentName="Rubber Duck"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rubber Duck")
 HeroEquipment_Familiar_WithProjectileAI'CliffCity_DLC_Weapons.Equipment_Familiar_Djinn'
   EquipmentDescription="Attacks your opponents with elemental attacks which give you Mana."
   EquipmentName="Basic Familiar"
@@ -10434,7 +10950,7 @@ RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorVa
 RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Shmup")
 RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mushy")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Aquanos.Equipment.SeaTurtle.Equipment_Familiar_SeaTurtle'
-  EquipmentDescription="Hurls arrows at your opponents."
+  EquipmentDescription="Spews bubbles at your opponents."
   EquipmentName="Basic Familiar"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Sea Turtle")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Items.EmberPony.Equipment_EmberPony'
@@ -10467,6 +10983,10 @@ HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_PayloadDefense.OrganicMegaChi
   EquipmentDescription="Farm to face eggs."
   EquipmentName="Free-Range Chicken"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Free-Range Chicken")
+HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_RuthlessEquipment.AssaultPack.Familiar.EquipmentPony_Ruthless'
+  EquipmentDescription="Hurls HEROIC piercing rainbows at your opponents!"
+  EquipmentName="Animus"
+  RandomBaseNames[0]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rainbow Unicorn")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_RuthlessEquipment.Familiar.Dragonpet.Equipment_Familiar_BabyDragon'
   EquipmentDescription="Spawn of the Great Dragon Boss!"
   EquipmentName="Baby Ancient Dragon"
@@ -10494,7 +11014,7 @@ HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_SkyCity.Equipment.AirPlane.Eq
   EquipmentDescription="Bon voyage!"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Air Plane")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_SkyCity.Equipment.LilCruiser.Archetype.Equipment_Familiar_LilCruiser'
-  EquipmentDescription="Seems like the Battlecruiser had a kid..."
+  EquipmentDescription="Still learning how to fire"
   EquipmentName="Lil' Cruiser"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lil' Cruiser")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_SkyOLove.Equipment.FluffyDragon.Equipment_Familiar_Dragon_Fluffy'
@@ -10534,21 +11054,6 @@ HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7.MiniFlyingGoblin.Equi
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7.MummyPet.HeroEquipment_Familar_Mummy'
   EquipmentDescription="That's a wrap folks!"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Mummy")
-HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7.SnowmanPet.Equipment_Familiar_snowmanpet'
-  AllowNameRandomization=false
-  EquipmentDescription="Ultimate snowball fighting champion!"
-  EquipmentName="Mini Snowman"
-  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Dragon")
-RandomBaseNames[1]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Apophis")
-RandomBaseNames[2]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Devon")
-RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Draco")
-RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Fafnir")
-RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ketu")
-RandomBaseNames[6]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lung")
-RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rahu")
-RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Yong")
-RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ryujin")
-  UserEquipmentName="Mini Snowman"
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7_Event_Items.AirPlane.Equipment_Familiar_AirPlane_Event'
   EquipmentDescription="Bon voyage!"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Air Plane")
@@ -10573,7 +11078,7 @@ HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7_Event_Items.EvilEye.E
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Swiftness")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Haste")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7_Event_Items.EvilEye.Equipment_Familiar_EyeOfHaste_Contest'
-  EquipmentDescription="Lasers go brrr. Eye vs Eye Contest"
+  EquipmentDescription="Eye vs Eye Contest Runner Up"
   EquipmentName="Evil Eye"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Swiftness")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Haste")
@@ -10586,6 +11091,25 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 RandomBaseNames[3]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Inferno")
 RandomBaseNames[4]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Firestorm")
   UserEquipmentName=""
+HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7_Event_Items.FairyDjinnlet.Equipment_Familiar_FairyDjinn'
+  EquipmentDescription="Attacks your opponents with elemental attacks which give you Mana."
+  EquipmentName="Basic Familiar"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Djinnlet")
+HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update7_Event_Items.PinkSnowman.Equipment_familiar_SnowmanPet_Pink'
+  AllowNameRandomization=false
+  EquipmentDescription="Ultimate snowball fighting champion!"
+  EquipmentName="Mini Snowman"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Dragon")
+RandomBaseNames[1]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Apophis")
+RandomBaseNames[2]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Devon")
+RandomBaseNames[3]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Draco")
+RandomBaseNames[4]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Fafnir")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ketu")
+RandomBaseNames[6]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Lung")
+RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Rahu")
+RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Yong")
+RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Ryujin")
+  UserEquipmentName="Mini Snowman"
 HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_Update9.Familiars.HeroEquipment_Familiar_GoblinCupid'
   EquipmentDescription="These arrows only heal loved ones"
   EquipmentName="Basic Familiar"
@@ -10609,6 +11133,10 @@ HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_WarpingCore.Equipment.Familia
   EquipmentDescription="Shoots white hot plasma at your opponents"
   EquipmentName="Zamira's Mount"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Zamira's Mount")
+HeroEquipment_Familiar_WithProjectileAI'DunDef_CDT_WarpingCore.Equipment.Familiar.Seasonal.Equipment_Familiar_Christmas_Zamira'
+  EquipmentDescription="Shoots white hot plasma at your opponents"
+  EquipmentName="Zamira's Little Helper"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Zamira's Little Helper")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_SpookyPirateBase.Equipment.EvilEye.Equipment_Familiar_EvilEye'
   EquipmentDescription="All these lasers can't be good for its vision"
   EquipmentName="Evil Eye"
@@ -10618,7 +11146,7 @@ RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,Arm
 RandomBaseNames[3]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Destruction")
 RandomBaseNames[4]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Ravaging")
 HeroEquipment_Familiar_WithProjectileAI'DunDef_SpookyPirateBase.Equipment.EvilEye.Equipment_Familiar_EvilEye_Contest'
-  EquipmentDescription="All these lasers can't be good for its vision. Eye vs Eye Contest"
+  EquipmentDescription="Eye vs Eye Contest Winner"
   EquipmentName="Evil Eye"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Devastation")
 RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Eye of Desolation")

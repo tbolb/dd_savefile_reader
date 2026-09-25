@@ -1,0 +1,9 @@
+[package]
+name = "savefile_dumper"
+version = "0.1.1"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+flate2 = "1.1.5"
+savefile_dumper_macro = { path = "../savefile_dumper_macro/" }
