@@ -329,20 +329,25 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
         .chain(save_info.unknown_equipments.iter_mut())
         .chain(save_info.floor_equipments.iter_mut())
     {
-        equipment.damage_reduction_percentage
+        equipment
+            .damage_reduction_percentage
             .iter_mut()
             .for_each(|perc| *perc = (*perc).wrapping_sub(127));
-        equipment.stat_modifiers
+        equipment
+            .stat_modifiers
             .iter_mut()
             .for_each(|stat| *stat = (*stat).wrapping_sub(127));
 
-        equipment.weapon_number_of_projectiles_bonus = equipment.weapon_number_of_projectiles_bonus.wrapping_sub(127);
+        equipment.weapon_number_of_projectiles_bonus = equipment
+            .weapon_number_of_projectiles_bonus
+            .wrapping_sub(127);
 
         equipment.weapon_blocking_bonus = equipment.weapon_blocking_bonus.wrapping_sub(127);
         equipment.weapon_reload_speed_bonus = equipment.weapon_reload_speed_bonus.wrapping_sub(127);
         equipment.weapon_knockback_bonus = equipment.weapon_knockback_bonus.wrapping_sub(127);
         equipment.weapon_charge_speed_bonus = equipment.weapon_charge_speed_bonus.wrapping_sub(127);
-        equipment.weapon_shots_per_second_bonus = equipment.weapon_shots_per_second_bonus.wrapping_sub(127);
+        equipment.weapon_shots_per_second_bonus =
+            equipment.weapon_shots_per_second_bonus.wrapping_sub(127);
 
         if let Some(equipment_template) = equipment.equipment_template.clone() {
             if equipment.user_equipment_name.is_none() {

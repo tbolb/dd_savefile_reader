@@ -1,5 +1,6 @@
 use anyhow::Result;
 use anyhow::anyhow;
+use encoding_rs::WINDOWS_1252;
 use std::io::Read;
 use std::mem::MaybeUninit;
 
@@ -48,7 +49,7 @@ impl SaveFileDeserialize for Option<String> {
     fn deserialize<R: Read>(r: &mut R) -> Result<Self> {
         let size = i32::deserialize(r)?;
 
-        // two character encodings! utf16 for negative sizes and utf8 otherwise.
+        // two character encodings! utf16 for negative sizes and stupid windows format otherwise.
         let utf16 = size < 0;
 
         let mut size = u32::try_from(size.abs())? as usize;
@@ -72,7 +73,9 @@ impl SaveFileDeserialize for Option<String> {
 
             String::from_utf16_lossy(&buffer[..buffer.len() - 1])
         } else {
-            String::from_utf8_lossy(&buffer[..buffer.len() - 1]).to_string()
+            // CP1252 / ANSI
+            let (cow, _, _) = WINDOWS_1252.decode(&buffer[..buffer.len() - 1]);
+            cow.into_owned()
         };
 
         Ok(if s.is_empty() || s == " " {
