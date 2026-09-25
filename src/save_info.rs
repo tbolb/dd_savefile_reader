@@ -883,70 +883,56 @@ impl EquipmentInfo {
     }
 }
 
-use std::fmt;
+#[derive(Debug, Clone, PartialEq, PartialOrd)]
+pub struct ShopSetSaveInfo {
+    pub shop_equipment: Vec<EquipmentInfo>,
+}
+impl ShopSetSaveInfo {
+    pub fn deserialize<R: Read + BufRead>(cursor: &mut R) -> Result<Self> {
+        let size = read_i32(cursor)?;
 
-impl fmt::Display for EquipmentInfo {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(
-            f,
-            "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}",
-            escape_csv(self.user_equipment_name.as_deref().unwrap_or("Unknown")),
-            escape_csv(self.user_forger_name.as_deref().unwrap_or("Unknown")),
-            escape_csv(self.description.as_deref().unwrap_or("Unknown")),
-            self.damage_reduction_percentage[0], // Generic
-            self.damage_reduction_percentage[1], // Poison
-            self.damage_reduction_percentage[2], // Fire
-            self.damage_reduction_percentage[3], // Lightning
-            self.stat_modifiers[1],              // Hero Health
-            self.stat_modifiers[2],              // Hero Speed
-            self.stat_modifiers[3],              // Hero Damage
-            self.stat_modifiers[4],              // Hero Cast Rate
-            self.stat_modifiers[5],              // Hero Ability 1
-            self.stat_modifiers[6],              // Hero Ability 2
-            self.stat_modifiers[7],              // Tower Health
-            self.stat_modifiers[8],              // Tower Rate
-            self.stat_modifiers[9],              // Tower Damage
-            self.stat_modifiers[10],             // Tower Range
-            self.weapon_damage_bonus,
-            self.weapon_number_of_projectiles_bonus,
-            self.weapon_speed_of_projectiles_bonus,
-            self.weapon_additional_damage_type_index,
-            self.weapon_additional_damage_amount,
-            self.weapon_draw_scale_multiplier,
-            self.weapon_swing_speed_multiplier,
-            self.level,
-            self.stored_mana,
-            self.weapon_blocking_bonus,
-            self.weapon_alt_damage_bonus,
-            self.weapon_clip_ammo_bonus,
-            self.weapon_reload_speed_bonus,
-            self.weapon_knockback_bonus,
-            self.weapon_charge_speed_bonus,
-            self.weapon_shots_per_second_bonus,
-            self.name_index_quality_descriptor,
-            self.primary_color_set,
-            self.secondary_color_set,
-            self.max_equipment_level,
-            self.dropped_location_x,
-            self.dropped_location_y,
-            self.dropped_location_z,
-            self.is_locked,
-            self.manual_lr,
-            self.folder_id,
-        )
+        let mut equipments = Vec::with_capacity(size as usize);
+
+        for _ in 0..size {
+            equipments.push(EquipmentInfo::deserialize(cursor)?);
+        }
+
+        Ok(Self {
+            shop_equipment: equipments,
+        })
     }
 }
 
-fn escape_csv(s: &str) -> String {
-    if s.contains(',') || s.contains('"') || s.contains('\n') {
-        format!("\"{}\"", s.replace('"', "\"\""))
-    } else {
-        s.to_string()
+#[derive(Debug, Clone, PartialEq, PartialOrd)]
+pub struct PlayerShopEntrySaveInfo {
+    pub equipment: EquipmentInfo,
+    pub sell_amount: i32,
+}
+impl PlayerShopEntrySaveInfo {
+    pub fn deserialize<R: Read + BufRead>(cursor: &mut R) -> Result<Self> {
+        Ok(Self {
+            equipment: EquipmentInfo::deserialize(cursor)?,
+            sell_amount: read_i32(cursor)?,
+        })
     }
 }
 
-pub fn csv_header() -> &'static str {
-    "Equipment Name,Forge Name,Description,Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Ability 1,Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,Folder ID"
+#[derive(Debug, Clone, PartialEq, PartialOrd)]
+pub struct ItemFolder {
+    pub parent_id: i32,
+    pub folder_id: i32,
+    pub folder_name: Option<String>,
+    pub tag: bool,
+}
+impl ItemFolder {
+    pub fn deserialize<R: Read + BufRead>(cursor: &mut R) -> Result<Self> {
+        Ok(Self {
+            parent_id: read_i32(cursor)?,
+            folder_id: read_i32(cursor)?,
+            folder_name: read_string(cursor)?,
+            tag: read_bool(cursor)?,
+        })
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -962,6 +948,10 @@ pub struct SaveFileInfo {
     pub box_equipments: Vec<EquipmentInfo>,
     pub unknown_equipments: Vec<EquipmentInfo>,
     pub floor_equipments: Vec<EquipmentInfo>,
+    pub shop_sets: Vec<ShopSetSaveInfo>,
+    pub shop_entries: Vec<PlayerShopEntrySaveInfo>,
+    pub item_folders: Vec<ItemFolder>,
+    pub local_shop_item_folders: Vec<ItemFolder>,
 }
 
 pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
@@ -1040,12 +1030,42 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
         floor_equipments.push(EquipmentInfo::deserialize(&mut cursor)?);
     }
 
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut shop_sets = Vec::with_capacity(size);
+    for _ in 0..size {
+        shop_sets.push(ShopSetSaveInfo::deserialize(&mut cursor)?);
+    }
+
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut shop_entries = Vec::with_capacity(size);
+    for _ in 0..size {
+        shop_entries.push(PlayerShopEntrySaveInfo::deserialize(&mut cursor)?);
+    }
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut item_folders = Vec::with_capacity(size);
+    for _ in 0..size {
+        item_folders.push(ItemFolder::deserialize(&mut cursor)?);
+    }
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut local_shop_item_folders = Vec::with_capacity(size);
+    for _ in 0..size {
+        local_shop_item_folders.push(ItemFolder::deserialize(&mut cursor)?);
+    }
+
     Ok(SaveFileInfo {
         options,
         heroes,
         box_equipments,
         unknown_equipments,
         floor_equipments,
+        shop_sets,
+        shop_entries,
+        item_folders,
+        local_shop_item_folders,
     })
 }
 
