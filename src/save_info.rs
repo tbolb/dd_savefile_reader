@@ -734,6 +734,9 @@ impl fmt::Display for EquipmentInfo {
         write!(
             f,
             "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},\"{}\",\"{}\",\"{}\",{}",
+            escape_csv(self.user_equipment_name.as_deref().unwrap_or("Unknown")),
+            escape_csv(self.user_forger_name.as_deref().unwrap_or("Unknown")),
+            escape_csv(self.description.as_deref().unwrap_or("Unknown")),
             self.damage_reduction_percentage[0], // Generic
             self.damage_reduction_percentage[1], // Poison
             self.damage_reduction_percentage[2], // Fire
@@ -773,9 +776,6 @@ impl fmt::Display for EquipmentInfo {
             self.dropped_location_z,
             self.is_locked,
             self.manual_lr,
-            escape_csv(self.user_equipment_name.as_deref().unwrap_or("Unknown")),
-            escape_csv(self.user_forger_name.as_deref().unwrap_or("Unknown")),
-            escape_csv(self.description.as_deref().unwrap_or("Unknown")),
             self.folder_id,
         )
     }
@@ -790,7 +790,7 @@ fn escape_csv(s: &str) -> String {
 }
 
 pub fn csv_header() -> &'static str {
-    "Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Hero Ability 1,Hero Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,User Equipment Name,User Forger Name,Description,Folder ID"
+    "User Equipment Name,User Forger Name,Description,Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Hero Ability 1,Hero Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,Folder ID"
 }
 
 
