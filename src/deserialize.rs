@@ -92,11 +92,12 @@ pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
     let mut buffer = vec![0u8; size];
     r.read_exact(&mut buffer)?;
 
-    let s = String::from_utf8(buffer[..buffer.len() - 1].to_vec())?;
+    let s = String::from_utf8_lossy(&buffer[..buffer.len() - 1]);
+    //let s = String::from_utf16(buffer[..buffer.len() - 1].to_vec())?;
 
     Ok(if s.is_empty() || s == " " {
         None
     } else {
-        Some(s)
+        Some(s.to_string())
     })
 }

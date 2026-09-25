@@ -3,8 +3,8 @@ use anyhow::anyhow;
 use flate2::read::ZlibDecoder;
 use std::io::Read;
 
-const MAX_BLOCKS: usize = 25;
-const MAX_DECOMPRESSED_SIZE: usize = 256 * 1024;
+const MAX_BLOCKS: usize = 30;
+const MAX_DECOMPRESSED_SIZE: usize = 25 * 1024 * 1024;
 const MAX_TOTAL_SIZE: usize = 25 * 1024 * 1024; // 25 MB total (100 blocks * 256KB)
 
 pub fn decompress_all_zlib_blocks(data: &[u8]) -> Result<Vec<u8>> {

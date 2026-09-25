@@ -114,7 +114,7 @@ fn extract_array_index(line: &str) -> Option<usize> {
     })
 }
 
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq, PartialOrd)]
 pub struct LinearColor {
     pub r: f32,
     pub g: f32,
@@ -354,6 +354,7 @@ pub struct OptionsInfo {
 impl OptionsInfo {
     pub fn deserialize<R: Read + BufRead>(cursor: &mut R) -> Result<Self> {
         let fixed_size_options = OptionsFixedStruct::deserialize(cursor)?;
+
         let resolution = read_string(cursor)?;
 
         let last_level_tag = read_string(cursor)?;
@@ -530,7 +531,7 @@ impl HeroInfo {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, PartialOrd)]
 pub struct EquipmentInfo {
     pub is_initialized: bool,
 
@@ -818,6 +819,68 @@ impl EquipmentInfo {
             feature_array,
         })
     }
+    pub fn get_size(&self) -> usize {
+        let mut constants = 4;
+
+        constants += 1 * MAX_DAMAGEREDUCTIONS;
+        constants += 1 * MAX_DAMAGEREDUCTIONS;
+        constants += 4 * MAX_LEVELUP_STATS;
+        constants += 4 * MAX_LEVELUP_STATS;
+
+        constants += 4;
+        constants += 1;
+        constants += 4;
+        constants += 1;
+        constants += 4 * 7;
+
+        constants += 1;
+        constants += 4 * 2;
+        constants += 1 * 4;
+
+        constants += 1 * 3;
+
+        constants += 1 * 2;
+
+        constants += 2 * 4;
+
+        constants += 3 * 4;
+
+        constants += 3 * 4;
+
+        constants += 2 * 1;
+
+        constants += 2 * 6;
+
+        constants += 4 * 4 * 2;
+
+        constants += 4 + 1 + self.user_equipment_name.clone().unwrap_or_default().len();
+        constants += 4 + 1 + self.user_forger_name.clone().unwrap_or_default().len();
+        constants += 4 + 1 + self.description.clone().unwrap_or_default().len();
+        constants += 4 + 1 + self.equipment_template.clone().unwrap_or_default().len();
+        constants += 4 + 1 + self.equipment_timestamp.clone().unwrap_or_default().len();
+
+        constants += 4;
+        constants += 1;
+
+        constants += 4 * MAX_BUFF_SLOTS;
+        constants += 4 * MAX_BUFF_SLOTS;
+
+        constants += 4 * 4;
+
+        constants += 4
+            + 1
+            + self
+                .equipment_feature_string
+                .clone()
+                .unwrap_or_default()
+                .len();
+
+        constants += 1 * 3;
+
+        constants += 4 * MAX_FEATURE_SLOTS;
+
+        constants
+    }
 }
 
 use std::fmt;
@@ -924,7 +987,6 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
             equipments,
         });
     }
-
     let pattern = "CAMPDW".as_bytes();
 
     let pos = data
