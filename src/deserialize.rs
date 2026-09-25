@@ -83,7 +83,16 @@ pub fn read_linear_color<R: Read>(cursor: &mut R) -> Result<LinearColor> {
 }
 
 pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
-    let size = u32::try_from(read_i32(r)?)? as usize;
+    let size = read_i32(r)?;
+
+    // two character encodings! utf16 for negative sizes and utf8 otherwise.
+    let utf16 = size < 0;
+
+    let mut size = u32::try_from(size.abs())? as usize;
+
+    if utf16 {
+        size *= 2;
+    }
 
     if size == 0 {
         return Ok(None);
@@ -92,8 +101,17 @@ pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
     let mut buffer = vec![0u8; size];
     r.read_exact(&mut buffer)?;
 
-    let s = String::from_utf8_lossy(&buffer[..buffer.len() - 1]);
-    //let s = String::from_utf16(buffer[..buffer.len() - 1].to_vec())?;
+    let s = if utf16 {
+        let buffer: Vec<u16> = buffer
+            .chunks_exact(2)
+            .into_iter()
+            .map(|a| u16::from_le_bytes([a[0], a[1]]))
+            .collect();
+
+        String::from_utf16_lossy(&buffer[..buffer.len() - 1])
+    } else {
+        String::from_utf8_lossy(&buffer[..buffer.len() - 1]).to_string()
+    };
 
     Ok(if s.is_empty() || s == " " {
         None
