@@ -328,6 +328,13 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
         .chain(save_info.box_equipments.iter_mut())
         .chain(save_info.unknown_equipments.iter_mut())
         .chain(save_info.floor_equipments.iter_mut())
+        .chain(
+            save_info
+                .shop_sets
+                .iter_mut()
+                .flat_map(|s| s.shop_equipment.iter_mut()),
+        )
+        .chain(save_info.shop_entries.iter_mut().map(|s| &mut s.equipment))
     {
         equipment
             .damage_reduction_percentage
