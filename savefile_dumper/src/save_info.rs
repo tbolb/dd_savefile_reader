@@ -2,7 +2,7 @@ use crate::SaveFileDeserialize;
 use anyhow::Result;
 use savefile_dumper_macro::SaveFileDeserialize;
 use std::collections::HashMap;
-use std::io::{Cursor, Read, Seek, SeekFrom};
+use std::io::{Cursor, Read};
 use std::sync::LazyLock;
 
 const MAX_CORES: usize = 40;
@@ -297,6 +297,8 @@ pub struct ItemBoxInfo {
 
 #[derive(Debug, Clone, SaveFileDeserialize)]
 pub struct SaveFileInfo {
+    pub version_number: i32,
+    pub size: i32, // this is not right but..
     pub options: OptionsInfo,
     pub heroes: Vec<Hero>,
     pub achievements: AchievementInfo,
@@ -316,7 +318,6 @@ pub struct SaveFileInfo {
 
 pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
     let mut cursor = Cursor::new(data);
-    cursor.seek(SeekFrom::Start(8))?;
 
     let mut save_info = SaveFileInfo::deserialize(&mut cursor)?;
 
