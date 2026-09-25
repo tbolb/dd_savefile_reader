@@ -1,6 +1,6 @@
-use std::io::{BufRead, Read};
-
 use anyhow::Result;
+use anyhow::anyhow;
+use std::io::{BufRead, Cursor, Read, Seek, SeekFrom};
 
 use crate::read_bool;
 use crate::read_f32;
@@ -687,4 +687,105 @@ impl EquipmentInfo {
             feature_array,
         })
     }
+}
+
+#[derive(Debug, Clone)]
+pub struct Hero {
+    pub hero_info: HeroInfo,
+    pub equipments: Vec<EquipmentInfo>,
+}
+
+#[derive(Debug, Clone)]
+pub struct SaveFileInfo {
+    pub options: OptionsInfo,
+    pub heroes: Vec<Hero>,
+    pub box_equipments: Vec<EquipmentInfo>,
+    pub unknown_equipments: Vec<EquipmentInfo>,
+    pub floor_equipments: Vec<EquipmentInfo>,
+}
+
+pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
+    let mut cursor = Cursor::new(data);
+    cursor.seek(SeekFrom::Start(8))?;
+
+    let options = OptionsInfo::deserialize(&mut cursor)?;
+
+    let num_heroes = usize::try_from(read_i32(&mut cursor)?)?;
+    let mut heroes = Vec::with_capacity(num_heroes);
+
+    for _ in 0..num_heroes {
+        let hero = HeroInfo::deserialize(&mut cursor)?;
+
+        let num_equipments = usize::try_from(read_i32(&mut cursor)?)?;
+        let mut equipments = Vec::with_capacity(num_equipments);
+        for _ in 0..num_equipments {
+            equipments.push(EquipmentInfo::deserialize(&mut cursor)?);
+        }
+
+        heroes.push(Hero {
+            hero_info: hero,
+            equipments,
+        });
+    }
+
+    let pattern = "CAMPDW".as_bytes();
+
+    let pos = data
+        .windows(pattern.len())
+        .position(|item| item == pattern)
+        .ok_or(anyhow!("failed to seek to progress info"))?;
+
+    cursor.seek(SeekFrom::Start(pos as u64 - 4))?;
+
+    let mut before = cursor.position();
+    while let Ok(Some(tag)) = read_string(&mut cursor) {
+        if !tag
+            .chars()
+            .all(|c| c.is_ascii_digit() || c.is_ascii_uppercase())
+        {
+            break;
+        }
+        read_i32(&mut cursor)?;
+        before = cursor.position();
+    }
+    cursor.set_position(before);
+
+    // skip next set of progress info
+    let size = read_i32(&mut cursor)?;
+    for _ in 0..size {
+        read_string(&mut cursor)?;
+        read_i32(&mut cursor)?;
+    }
+
+    // this is the item box data
+    cursor.seek_relative(4 + 3 * 4)?;
+
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut box_equipments = Vec::with_capacity(size);
+    for _ in 0..size {
+        box_equipments.push(EquipmentInfo::deserialize(&mut cursor)?);
+    }
+
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+    let mut unknown_equipments = Vec::with_capacity(size);
+
+    for _ in 0..size {
+        unknown_equipments.push(EquipmentInfo::deserialize(&mut cursor)?);
+    }
+
+    let size = usize::try_from(read_i32(&mut cursor)?)?;
+
+    let mut floor_equipments = Vec::with_capacity(size);
+    for _ in 0..size {
+        floor_equipments.push(EquipmentInfo::deserialize(&mut cursor)?);
+    }
+
+    Ok(SaveFileInfo {
+        options,
+        heroes,
+        box_equipments,
+        unknown_equipments,
+        floor_equipments,
+    })
 }

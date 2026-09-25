@@ -34,20 +34,20 @@ pub fn read_f32<R: Read>(r: &mut R) -> Result<f32> {
 
 pub fn read_i8_array<R: Read, const N: usize>(r: &mut R) -> Result<[i8; N]> {
     let mut arr = [0i8; N];
-    for i in 0..N {
+    for item in arr.iter_mut().take(N) {
         let mut byte = [0u8; 1];
         r.read_exact(&mut byte)?;
-        arr[i] = byte[0] as i8;
+        *item = byte[0] as i8;
     }
     Ok(arr)
 }
 
 pub fn read_i32_array<R: Read, const N: usize>(r: &mut R) -> Result<[i32; N]> {
     let mut arr = [0i32; N];
-    for i in 0..N {
+    for item in arr.iter_mut().take(N) {
         let mut byte = [0u8; 4];
         r.read_exact(&mut byte)?;
-        arr[i] = i32::from_le_bytes(byte);
+        *item = i32::from_le_bytes(byte);
     }
     Ok(arr)
 }
@@ -94,5 +94,5 @@ pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
 
     let s = String::from_utf8(buffer[..buffer.len() - 1].to_vec())?;
 
-    Ok(if s.len() == 0 { None } else { Some(s) })
+    Ok(if s.is_empty() { None } else { Some(s) })
 }

@@ -43,5 +43,5 @@ pub fn decompress_all_zlib_blocks(data: &[u8]) -> Result<Vec<u8>> {
     }
 
     blocks.sort_by_key(|(offset, _)| *offset);
-    Ok(blocks.into_iter().map(|(_, data)| data).flatten().collect())
+    Ok(blocks.into_iter().flat_map(|(_, data)| data).collect())
 }
