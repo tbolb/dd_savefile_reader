@@ -94,5 +94,9 @@ pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
 
     let s = String::from_utf8(buffer[..buffer.len() - 1].to_vec())?;
 
-    Ok(if s.is_empty() { None } else { Some(s) })
+    Ok(if s.is_empty() || s == " " {
+        None
+    } else {
+        Some(s)
+    })
 }

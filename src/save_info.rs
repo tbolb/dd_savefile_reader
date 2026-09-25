@@ -13,6 +13,8 @@ use crate::read_i32_vec;
 use crate::read_linear_color;
 use crate::read_string;
 
+const EXTRA_ITEM_INFO: &str = include_str!("./../item_default_info.txt");
+
 const MAX_DAMAGEREDUCTIONS: usize = 4;
 const MAX_LEVELUP_STATS: usize = 11;
 const MAX_BUFF_SLOTS: usize = 10;
@@ -585,11 +587,47 @@ impl EquipmentInfo {
         let primary_color_override = read_linear_color(cursor)?;
         let secondary_color_override = read_linear_color(cursor)?;
 
-        let user_equipment_name = read_string(cursor)?;
-        let user_forger_name = read_string(cursor)?;
-        let description = read_string(cursor)?;
+        let mut user_equipment_name = read_string(cursor)?;
+        let mut user_forger_name = read_string(cursor)?;
+        let mut description = read_string(cursor)?;
+
         let equipment_template = read_string(cursor)?;
         let equipment_timestamp = read_string(cursor)?;
+
+        if let Some(equipment_template) = equipment_template.clone() {
+            if user_equipment_name.is_none() {
+                user_equipment_name = get_equipment_field(&equipment_template, "UserEquipmentName");
+
+                if user_equipment_name.is_none() || user_equipment_name == Some(" ".into()) {
+                    user_equipment_name = get_equipment_field(&equipment_template, "EquipmentName");
+
+                    let allow_randomization =
+                        get_equipment_field(&equipment_template, "AllowNameRandomization")
+                            .map(|v| v != "false")
+                            .unwrap_or(true);
+
+                    if allow_randomization {
+                        user_equipment_name =
+                            get_random_base_name(&equipment_template, name_index_base as usize);
+                    }
+                }
+            }
+        }
+
+        if let Some(equipment_template) = equipment_template.clone()
+            && user_forger_name == None
+        {
+            user_forger_name = get_equipment_field(&equipment_template, "UserForgerName");
+
+            if user_forger_name == None || user_forger_name == Some(" ".into()) {
+                user_forger_name = Some("Unknown".into());
+            }
+        }
+        if let Some(equipment_template) = equipment_template.clone()
+            && description == None
+        {
+            description = get_equipment_field(&equipment_template, "EquipmentDescription");
+        }
 
         let folder_id = read_i32(cursor)?;
         let is_secondary = read_bool(cursor)?;
@@ -788,4 +826,71 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
         unknown_equipments,
         floor_equipments,
     })
+}
+
+fn get_equipment_field(equipment_name: &str, field: &str) -> Option<String> {
+    let mut lines = EXTRA_ITEM_INFO.lines();
+
+    while let Some(line) = lines.next() {
+        if line.contains(&format!("'{equipment_name}'")) {
+            for line in lines.by_ref() {
+                if line.starts_with("HeroEquipment") {
+                    break;
+                }
+
+                if let Some(value) = parse_field(line, field) {
+                    return Some(value);
+                }
+            }
+            return None;
+        }
+    }
+
+    None
+}
+
+fn parse_field(line: &str, field: &str) -> Option<String> {
+    let line = line.trim();
+    if let Some(rest) = line.strip_prefix(field) {
+        if let Some(rest) = rest.strip_prefix('=') {
+            let rest = rest.trim();
+            if let Some(quoted) = rest.strip_prefix('"') {
+                if let Some(end) = quoted.find('"') {
+                    return Some(quoted[..end].to_string());
+                }
+            }
+        }
+    }
+    None
+}
+
+fn get_random_base_name(equipment_name: &str, index: usize) -> Option<String> {
+    let mut lines = EXTRA_ITEM_INFO.lines();
+    let field = format!("RandomBaseNames[{}]", index);
+
+    while let Some(line) = lines.next() {
+        if line.contains(equipment_name) {
+            for line in lines.by_ref() {
+                if line.starts_with("HeroEquipment") {
+                    break;
+                }
+
+                let line = line.trim();
+                if let Some(rest) = line.strip_prefix(&field) {
+                    if let Some(rest) = rest.strip_prefix('=') {
+                        if let Some(start) = rest.find("StringValue=\"") {
+                            let start = start + "StringValue=\"".len();
+                            let rest = &rest[start..];
+                            if let Some(end) = rest.find('"') {
+                                return Some(rest[..end].to_string());
+                            }
+                        }
+                    }
+                }
+            }
+            return None;
+        }
+    }
+
+    None
 }
