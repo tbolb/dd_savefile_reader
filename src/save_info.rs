@@ -1,6 +1,8 @@
 use anyhow::Result;
 use anyhow::anyhow;
+use std::collections::HashMap;
 use std::io::{BufRead, Cursor, Read, Seek, SeekFrom};
+use std::sync::LazyLock;
 
 use crate::read_bool;
 use crate::read_f32;
@@ -20,6 +22,97 @@ const MAX_LEVELUP_STATS: usize = 11;
 const MAX_BUFF_SLOTS: usize = 10;
 const MAX_FEATURE_SLOTS: usize = 10;
 const MAX_TUTORIAL_SETS: usize = 10;
+
+static EQUIPMENT_MAP: LazyLock<HashMap<String, EquipmentData>> =
+    LazyLock::new(|| parse_equipment_data(EXTRA_ITEM_INFO));
+
+#[derive(Debug, Clone)]
+struct EquipmentData {
+    fields: HashMap<String, String>,
+    random_base_names: Vec<String>,
+}
+
+fn parse_equipment_data(data: &str) -> HashMap<String, EquipmentData> {
+    let mut map = HashMap::new();
+    let mut lines = data.lines().peekable();
+
+    while let Some(line) = lines.next() {
+        if line.starts_with("HeroEquipment")
+            && let Some(full_name) = extract_equipment_name(line)
+        {
+            let mut fields = HashMap::new();
+            let mut random_names = Vec::new();
+
+            loop {
+                match lines.peek() {
+                    Some(next_line) if next_line.starts_with("HeroEquipment") => {
+                        break;
+                    }
+                    Some(_) => {
+                        let line = lines.next().unwrap();
+                        let trimmed = line.trim();
+
+                        if trimmed.starts_with("RandomBaseNames[") {
+                            if let Some(idx) = extract_array_index(trimmed)
+                                && let Some(start) = trimmed.find("StringValue=\"")
+                            {
+                                let start = start + "StringValue=\"".len();
+                                if let Some(end) = trimmed[start..].find('"') {
+                                    let value = trimmed[start..start + end].to_string();
+                                    if random_names.len() <= idx {
+                                        random_names.resize(idx + 1, String::new());
+                                    }
+                                    random_names[idx] = value;
+                                }
+                            }
+                        } else if let Some(eq_pos) = trimmed.find('=') {
+                            let key = trimmed[..eq_pos].trim().to_string();
+                            let value_part = trimmed[eq_pos + 1..].trim();
+
+                            let value = if let Some(quoted) = value_part.strip_prefix('"') {
+                                quoted
+                                    .find('"')
+                                    .map(|end| quoted[..end].to_string())
+                                    .unwrap_or_else(|| value_part.to_string())
+                            } else {
+                                value_part.to_string()
+                            };
+
+                            fields.insert(key, value);
+                        }
+                    }
+                    None => break,
+                }
+            }
+
+            map.insert(
+                full_name,
+                EquipmentData {
+                    fields,
+                    random_base_names: random_names,
+                },
+            );
+        }
+    }
+    map
+}
+
+fn extract_equipment_name(line: &str) -> Option<String> {
+    if !line.contains("HeroEquipment") {
+        return None;
+    }
+    line.find('\'').and_then(|start| {
+        let rest = &line[start + 1..];
+        rest.find('\'').map(|end| rest[..end].to_string())
+    })
+}
+
+fn extract_array_index(line: &str) -> Option<usize> {
+    line.find('[').and_then(|start| {
+        let rest = &line[start + 1..];
+        rest.find(']').and_then(|end| rest[..end].parse().ok())
+    })
+}
 
 #[derive(Debug, Copy, Clone)]
 pub struct LinearColor {
@@ -594,37 +687,37 @@ impl EquipmentInfo {
         let equipment_template = read_string(cursor)?;
         let equipment_timestamp = read_string(cursor)?;
 
-        if let Some(equipment_template) = equipment_template.clone() {
-            if user_equipment_name.is_none() {
-                user_equipment_name = get_equipment_field(&equipment_template, "UserEquipmentName");
+        if let Some(equipment_template) = equipment_template.clone()
+            && user_equipment_name.is_none()
+        {
+            user_equipment_name = get_equipment_field(&equipment_template, "UserEquipmentName");
 
-                if user_equipment_name.is_none() || user_equipment_name == Some(" ".into()) {
-                    user_equipment_name = get_equipment_field(&equipment_template, "EquipmentName");
+            if user_equipment_name.is_none() || user_equipment_name == Some(" ".into()) {
+                user_equipment_name = get_equipment_field(&equipment_template, "EquipmentName");
 
-                    let allow_randomization =
-                        get_equipment_field(&equipment_template, "AllowNameRandomization")
-                            .map(|v| v != "false")
-                            .unwrap_or(true);
+                let allow_randomization =
+                    get_equipment_field(&equipment_template, "AllowNameRandomization")
+                        .map(|v| v != "false")
+                        .unwrap_or(true);
 
-                    if allow_randomization {
-                        user_equipment_name =
-                            get_random_base_name(&equipment_template, name_index_base as usize);
-                    }
+                if allow_randomization {
+                    user_equipment_name =
+                        get_random_base_name(&equipment_template, name_index_base as usize);
                 }
             }
         }
 
         if let Some(equipment_template) = equipment_template.clone()
-            && user_forger_name == None
+            && user_forger_name.is_none()
         {
             user_forger_name = get_equipment_field(&equipment_template, "UserForgerName");
 
-            if user_forger_name == None || user_forger_name == Some(" ".into()) {
+            if user_forger_name.is_none() || user_forger_name == Some(" ".into()) {
                 user_forger_name = Some("Unknown".into());
             }
         }
         if let Some(equipment_template) = equipment_template.clone()
-            && description == None
+            && description.is_none()
         {
             description = get_equipment_field(&equipment_template, "EquipmentDescription");
         }
@@ -733,7 +826,7 @@ impl fmt::Display for EquipmentInfo {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},\"{}\",\"{}\",\"{}\",{}",
+            "{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}",
             escape_csv(self.user_equipment_name.as_deref().unwrap_or("Unknown")),
             escape_csv(self.user_forger_name.as_deref().unwrap_or("Unknown")),
             escape_csv(self.description.as_deref().unwrap_or("Unknown")),
@@ -741,16 +834,16 @@ impl fmt::Display for EquipmentInfo {
             self.damage_reduction_percentage[1], // Poison
             self.damage_reduction_percentage[2], // Fire
             self.damage_reduction_percentage[3], // Lightning
-            self.stat_modifiers[1],  // Hero Health
-            self.stat_modifiers[2],  // Hero Speed
-            self.stat_modifiers[3],  // Hero Damage
-            self.stat_modifiers[4],  // Hero Cast Rate
-            self.stat_modifiers[5],  // Hero Ability 1
-            self.stat_modifiers[6],  // Hero Ability 2
-            self.stat_modifiers[7],  // Tower Health
-            self.stat_modifiers[8],  // Tower Rate
-            self.stat_modifiers[9],  // Tower Damage
-            self.stat_modifiers[10],  // Tower Range
+            self.stat_modifiers[1],              // Hero Health
+            self.stat_modifiers[2],              // Hero Speed
+            self.stat_modifiers[3],              // Hero Damage
+            self.stat_modifiers[4],              // Hero Cast Rate
+            self.stat_modifiers[5],              // Hero Ability 1
+            self.stat_modifiers[6],              // Hero Ability 2
+            self.stat_modifiers[7],              // Tower Health
+            self.stat_modifiers[8],              // Tower Rate
+            self.stat_modifiers[9],              // Tower Damage
+            self.stat_modifiers[10],             // Tower Range
             self.weapon_damage_bonus,
             self.weapon_number_of_projectiles_bonus,
             self.weapon_speed_of_projectiles_bonus,
@@ -792,7 +885,6 @@ fn escape_csv(s: &str) -> String {
 pub fn csv_header() -> &'static str {
     "User Equipment Name,User Forger Name,Description,Generic Resistance,Poison Resistance,Fire Resistance,Lightning Resistance,Hero Health,Hero Speed,Hero Damage,Hero Cast Rate,Hero Ability 1,Hero Ability 2,Tower Health,Tower Rate,Tower Damage,Tower Range,Weapon Damage Bonus,Weapon Number of Projectiles Bonus,Weapon Speed of Projectiles Bonus,Weapon Additional Damage Type Index,Weapon Additional Damage Amount,Weapon Draw Scale Multiplier,Weapon Swing Speed Multiplier,Level,Stored Mana,Weapon Blocking Bonus,Weapon Alt Damage Bonus,Weapon Clip Ammo Bonus,Weapon Reload Speed Bonus,Weapon Knockback Bonus,Weapon Charge Speed Bonus,Weapon Shots Per Second Bonus,Name Index Quality Descriptor,Primary Color Set,Secondary Color Set,Max Equipment Level,Dropped Location X,Dropped Location Y,Dropped Location Z,Is Locked,Manual LR,Folder ID"
 }
-
 
 #[derive(Debug, Clone)]
 pub struct Hero {
@@ -896,68 +988,15 @@ pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
 }
 
 fn get_equipment_field(equipment_name: &str, field: &str) -> Option<String> {
-    let mut lines = EXTRA_ITEM_INFO.lines();
-
-    while let Some(line) = lines.next() {
-        if line.contains(&format!("'{equipment_name}'")) {
-            for line in lines.by_ref() {
-                if line.starts_with("HeroEquipment") {
-                    break;
-                }
-
-                if let Some(value) = parse_field(line, field) {
-                    return Some(value);
-                }
-            }
-            return None;
-        }
-    }
-
-    None
-}
-
-fn parse_field(line: &str, field: &str) -> Option<String> {
-    let line = line.trim();
-    if let Some(rest) = line.strip_prefix(field) {
-        if let Some(rest) = rest.strip_prefix('=') {
-            let rest = rest.trim();
-            if let Some(quoted) = rest.strip_prefix('"') {
-                if let Some(end) = quoted.find('"') {
-                    return Some(quoted[..end].to_string());
-                }
-            }
-        }
-    }
-    None
+    EQUIPMENT_MAP
+        .get(equipment_name)
+        .and_then(|data| data.fields.get(field))
+        .cloned()
 }
 
 fn get_random_base_name(equipment_name: &str, index: usize) -> Option<String> {
-    let mut lines = EXTRA_ITEM_INFO.lines();
-    let field = format!("RandomBaseNames[{}]", index);
-
-    while let Some(line) = lines.next() {
-        if line.contains(equipment_name) {
-            for line in lines.by_ref() {
-                if line.starts_with("HeroEquipment") {
-                    break;
-                }
-
-                let line = line.trim();
-                if let Some(rest) = line.strip_prefix(&field) {
-                    if let Some(rest) = rest.strip_prefix('=') {
-                        if let Some(start) = rest.find("StringValue=\"") {
-                            let start = start + "StringValue=\"".len();
-                            let rest = &rest[start..];
-                            if let Some(end) = rest.find('"') {
-                                return Some(rest[..end].to_string());
-                            }
-                        }
-                    }
-                }
-            }
-            return None;
-        }
-    }
-
-    None
+    EQUIPMENT_MAP
+        .get(equipment_name)
+        .and_then(|data| data.random_base_names.get(index))
+        .cloned()
 }
