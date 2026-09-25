@@ -1,18 +1,16 @@
-use anyhow::Result;
-use savefile_dumper::decompress_all_zlib_blocks;
-use savefile_dumper::get_save_info;
+use anyhow::{Context, Result};
+use savefile_dumper::SaveFile;
 
 fn main() -> Result<()> {
-    let savefile_bytes = include_bytes!("./../DunDefHeroes.dun");
+    let path = std::env::args_os()
+        .nth(1)
+        .context("usage: savefile_dumper <path/to/DunDefHeroes.dun>")?;
+    let savefile_bytes =
+        std::fs::read(&path).with_context(|| format!("failed to read {}", path.display()))?;
 
-    let decompressed: Vec<_> = decompress_all_zlib_blocks(savefile_bytes)
-        .into_iter()
-        .flatten()
-        .collect();
+    let save = SaveFile::from_bytes(&savefile_bytes)?;
 
-    let savedata = get_save_info(&decompressed)?;
-
-    println!("{:#?}", savedata);
+    println!("{:#?}", save.info());
 
     Ok(())
 }

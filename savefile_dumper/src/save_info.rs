@@ -1,19 +1,19 @@
-use crate::SaveFileDeserialize;
+use crate::{SaveFileDeserialize, SaveFileSerialize, SaveString};
 use anyhow::Result;
-use savefile_dumper_macro::SaveFileDeserialize;
+use savefile_dumper_macro::{SaveFileDeserialize, SaveFileSerialize, SaveFileVisit};
 use std::collections::HashMap;
-use std::io::{Cursor, Read};
+use std::io::{Read, Write};
 use std::sync::LazyLock;
 
 const MAX_CORES: usize = 40;
 const MAX_ACHIEVEMENTS: usize = 500;
-const MAX_DAMAGEREDUCTIONS: usize = 4;
-const MAX_LEVELUP_STATS: usize = 11;
+pub const MAX_DAMAGEREDUCTIONS: usize = 4;
+pub const MAX_LEVELUP_STATS: usize = 11;
 const MAX_BUFF_SLOTS: usize = 10;
 const MAX_FEATURE_SLOTS: usize = 10;
 const MAX_TUTORIAL_SETS: usize = 10;
 
-#[derive(Debug, Copy, Clone, PartialEq, PartialOrd, SaveFileDeserialize)]
+#[derive(Debug, Copy, Clone, PartialEq, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct LinearColor {
     pub r: f32,
     pub g: f32,
@@ -21,7 +21,7 @@ pub struct LinearColor {
     pub a: f32,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct SearchFilterSettings {
     pub level_indices_to_filter: Vec<i32>,
     pub difficulties_to_filter: Vec<i32>,
@@ -37,7 +37,7 @@ pub struct SearchFilterSettings {
     pub filter_host_level_end: i8,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct OptionsFixedStruct {
     pub auto_show_level_up: bool,
     pub allow_friendly_fire: bool,
@@ -93,21 +93,21 @@ pub struct OptionsFixedStruct {
     pub hero_unlocks: Vec<i32>,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct OptionsInfo {
     pub fixed_size_options: OptionsFixedStruct,
-    pub resolution: Option<String>,
+    pub resolution: SaveString,
 
-    pub last_level_tag: Option<String>,
+    pub last_level_tag: SaveString,
 
-    pub username: Option<String>,
-    pub password: Option<String>,
+    pub username: SaveString,
+    pub password: SaveString,
 
     pub search_filters: SearchFilterSettings,
     pub installed_dlc_equipments: Vec<i32>,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct HeroInfo {
     pub is_initialized: bool,
 
@@ -141,24 +141,24 @@ pub struct HeroInfo {
     pub did_respec: i8,
     pub gave_exp_bonus: i8,
     pub allow_rename: i8,
-    pub hero_name: Option<String>,
-    pub hero_template: Option<String>,
+    pub hero_name: SaveString,
+    pub hero_template: SaveString,
 
-    pub hot_key_action_one: Option<String>,
-    pub hot_key_action_two: Option<String>,
-    pub hot_key_action_three: Option<String>,
-    pub hot_key_action_four: Option<String>,
-    pub hot_key_action_five: Option<String>,
-    pub hot_key_action_six: Option<String>,
-    pub hot_key_action_seven: Option<String>,
-    pub hot_key_action_eight: Option<String>,
-    pub hot_key_action_nine: Option<String>,
-    pub hot_key_action_ten: Option<String>,
+    pub hot_key_action_one: SaveString,
+    pub hot_key_action_two: SaveString,
+    pub hot_key_action_three: SaveString,
+    pub hot_key_action_four: SaveString,
+    pub hot_key_action_five: SaveString,
+    pub hot_key_action_six: SaveString,
+    pub hot_key_action_seven: SaveString,
+    pub hot_key_action_eight: SaveString,
+    pub hot_key_action_nine: SaveString,
+    pub hot_key_action_ten: SaveString,
 
     pub equipment_count: i32,
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, SaveFileDeserialize)]
+#[derive(Debug, Clone, PartialEq, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct EquipmentInfo {
     pub is_initialized: bool,
 
@@ -218,11 +218,11 @@ pub struct EquipmentInfo {
     pub primary_color_override: LinearColor,
     pub secondary_color_override: LinearColor,
 
-    pub user_equipment_name: Option<String>,
-    pub user_forger_name: Option<String>,
-    pub description: Option<String>,
-    pub equipment_template: Option<String>,
-    pub equipment_timestamp: Option<String>,
+    pub user_equipment_name: SaveString,
+    pub user_forger_name: SaveString,
+    pub description: SaveString,
+    pub equipment_template: SaveString,
+    pub equipment_timestamp: SaveString,
 
     pub folder_id: i32,
     pub is_secondary: bool,
@@ -231,7 +231,7 @@ pub struct EquipmentInfo {
     pub stat_equipment_tiers: [i32; MAX_BUFF_SLOTS],
 
     pub quality_beam_color_override: LinearColor,
-    pub equipment_feature_string: Option<String>,
+    pub equipment_feature_string: SaveString,
 
     pub hide_quality_descriptors: i8,
     pub equipment_feature_byte1: i8,
@@ -240,42 +240,42 @@ pub struct EquipmentInfo {
     pub feature_array: [i32; MAX_FEATURE_SLOTS],
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, SaveFileDeserialize)]
+#[derive(Debug, Clone, PartialEq, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct ShopSetSaveInfo {
     pub shop_equipment: Vec<EquipmentInfo>,
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, SaveFileDeserialize)]
+#[derive(Debug, Clone, PartialEq, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct PlayerShopEntrySaveInfo {
     pub equipment: EquipmentInfo,
     pub sell_amount: i32,
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, SaveFileDeserialize)]
+#[derive(Debug, Clone, PartialEq, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct ItemFolder {
     pub parent_id: i32,
     pub folder_id: i32,
-    pub folder_name: Option<String>,
+    pub folder_name: SaveString,
     pub tag: bool,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct Hero {
     pub hero_info: HeroInfo,
     pub equipments: Vec<EquipmentInfo>,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct AchievementInfo {
     pub achievements: [i8; MAX_ACHIEVEMENTS],
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct CoreUnlockInfo {
     pub core_unlocks: [i8; MAX_CORES],
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct CrystalCoreOptions {
     pub core_index: i32,
     pub color_1: LinearColor,
@@ -283,22 +283,26 @@ pub struct CrystalCoreOptions {
     pub color_3: LinearColor,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct LevelProgressInfo {
-    pub campaign_tag: Option<String>,
+    pub campaign_tag: SaveString,
     pub difficulty_mask: i32,
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct ItemBoxInfo {
     pub stored_mana: i32,
     pub high_info_stored_mana: [i32; 3],
 }
 
-#[derive(Debug, Clone, SaveFileDeserialize)]
+#[derive(Debug, Clone, SaveFileDeserialize, SaveFileSerialize, SaveFileVisit)]
 pub struct SaveFileInfo {
-    pub version_number: i32,
-    pub size: i32, // this is not right but..
+    /// Distinct from the container version at file offset 0; observed to always be 0.
+    pub save_version: i32,
+    /// Bytes of serialized save after this 8-byte prefix, recomputed by
+    /// [`crate::SaveFile::to_bytes`]. Anything past it is kept verbatim in
+    /// [`crate::SaveFile::unparsed_data`].
+    pub data_size: i32,
     pub options: OptionsInfo,
     pub heroes: Vec<Hero>,
     pub achievements: AchievementInfo,
@@ -316,94 +320,212 @@ pub struct SaveFileInfo {
     pub local_shop_item_folders: Vec<ItemFolder>,
 }
 
-pub fn get_save_info(data: &[u8]) -> Result<SaveFileInfo> {
-    let mut cursor = Cursor::new(data);
+/// Several `i8`/`i32` equipment values are stored offset by this amount so
+/// that zero encodes as `0x7f`.
+const STAT_BIAS: i8 = 127;
 
-    let mut save_info = SaveFileInfo::deserialize(&mut cursor)?;
+fn unbias(raw: i8) -> i8 {
+    raw.wrapping_sub(STAT_BIAS)
+}
 
-    for equipment in save_info
-        .heroes
-        .iter_mut()
-        .flat_map(|hero| hero.equipments.iter_mut())
-        .chain(save_info.box_equipments.iter_mut())
-        .chain(save_info.unknown_equipments.iter_mut())
-        .chain(save_info.floor_equipments.iter_mut())
-        .chain(
-            save_info
-                .shop_sets
-                .iter_mut()
-                .flat_map(|s| s.shop_equipment.iter_mut()),
-        )
-        .chain(save_info.shop_entries.iter_mut().map(|s| &mut s.equipment))
-    {
-        equipment
-            .damage_reduction_percentage
-            .iter_mut()
-            .for_each(|perc| *perc = (*perc).wrapping_sub(127));
-        equipment
-            .stat_modifiers
-            .iter_mut()
-            .for_each(|stat| *stat = (*stat).wrapping_sub(127));
+fn bias(value: i8) -> i8 {
+    value.wrapping_add(STAT_BIAS)
+}
 
-        equipment.weapon_number_of_projectiles_bonus = equipment
-            .weapon_number_of_projectiles_bonus
-            .wrapping_sub(127);
+macro_rules! weapon_bonuses {
+    ($($variant:ident => $field:ident),* $(,)?) => {
+        /// Biased `i8` weapon bonuses of [`EquipmentInfo`].
+        #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+        pub enum WeaponBonus {
+            $($variant),*
+        }
 
-        equipment.weapon_blocking_bonus = equipment.weapon_blocking_bonus.wrapping_sub(127);
-        equipment.weapon_reload_speed_bonus = equipment.weapon_reload_speed_bonus.wrapping_sub(127);
-        equipment.weapon_knockback_bonus = equipment.weapon_knockback_bonus.wrapping_sub(127);
-        equipment.weapon_charge_speed_bonus = equipment.weapon_charge_speed_bonus.wrapping_sub(127);
-        equipment.weapon_shots_per_second_bonus =
-            equipment.weapon_shots_per_second_bonus.wrapping_sub(127);
-
-        if let Some(equipment_template) = equipment.equipment_template.clone() {
-            if equipment.user_equipment_name.is_none() {
-                equipment.user_equipment_name =
-                    get_equipment_field(&equipment_template, "UserEquipmentName")
-                        .and_then(|name| {
-                            if name.is_empty() || name == " " {
-                                None
-                            } else {
-                                Some(name)
-                            }
-                        })
-                        .or_else(|| {
-                            let allow_randomization =
-                                get_equipment_field(&equipment_template, "AllowNameRandomization")
-                                    .map(|v| v != "false")
-                                    .unwrap_or(true);
-
-                            if allow_randomization {
-                                get_random_base_name(
-                                    &equipment_template,
-                                    equipment.name_index_base as usize,
-                                )
-                            } else {
-                                get_equipment_field(&equipment_template, "EquipmentName")
-                            }
-                        });
+        impl EquipmentInfo {
+            pub fn weapon_bonus(&self, bonus: WeaponBonus) -> i8 {
+                match bonus {
+                    $(WeaponBonus::$variant => unbias(self.$field)),*
+                }
             }
 
-            if equipment.user_forger_name.is_none() {
-                equipment.user_forger_name =
-                    get_equipment_field(&equipment_template, "UserForgerName")
-                        .and_then(|name| {
-                            if name.is_empty() || name == " " {
-                                None
-                            } else {
-                                Some(name)
-                            }
-                        })
-                        .or(get_equipment_field(&equipment_template, "BaseForgerName"))
+            pub fn set_weapon_bonus(&mut self, bonus: WeaponBonus, value: i8) {
+                match bonus {
+                    $(WeaponBonus::$variant => self.$field = bias(value)),*
+                }
             }
-            if equipment.description.is_none() {
-                equipment.description =
-                    get_equipment_field(&equipment_template, "EquipmentDescription");
+        }
+    };
+}
+
+weapon_bonuses! {
+    NumberOfProjectiles => weapon_number_of_projectiles_bonus,
+    Blocking => weapon_blocking_bonus,
+    ReloadSpeed => weapon_reload_speed_bonus,
+    Knockback => weapon_knockback_bonus,
+    ChargeSpeed => weapon_charge_speed_bonus,
+    ShotsPerSecond => weapon_shots_per_second_bonus,
+}
+
+impl EquipmentInfo {
+    /// Level-up stat `index` (`0..MAX_LEVELUP_STATS`) as shown in game.
+    pub fn stat(&self, index: usize) -> i32 {
+        self.stat_modifiers[index].wrapping_sub(i32::from(STAT_BIAS))
+    }
+
+    pub fn set_stat(&mut self, index: usize, value: i32) {
+        self.stat_modifiers[index] = value.wrapping_add(i32::from(STAT_BIAS));
+    }
+
+    /// All level-up stats as shown in game.
+    pub fn stats(&self) -> [i32; MAX_LEVELUP_STATS] {
+        std::array::from_fn(|i| self.stat(i))
+    }
+
+    /// Resistance percentage `index` (`0..MAX_DAMAGEREDUCTIONS`) as shown in game.
+    pub fn damage_reduction(&self, index: usize) -> i8 {
+        unbias(self.damage_reduction_percentage[index])
+    }
+
+    pub fn set_damage_reduction(&mut self, index: usize, value: i8) {
+        self.damage_reduction_percentage[index] = bias(value);
+    }
+
+    pub fn damage_reductions(&self) -> [i8; MAX_DAMAGEREDUCTIONS] {
+        std::array::from_fn(|i| self.damage_reduction(i))
+    }
+
+    fn template(&self) -> Option<&str> {
+        self.equipment_template.non_blank()
+    }
+
+    /// The user-given name, else the name the game derives from the template.
+    pub fn display_name(&self) -> Option<&str> {
+        if let Some(name) = self.user_equipment_name.non_blank() {
+            return Some(name);
+        }
+        let template = self.template()?;
+        get_equipment_field(template, "UserEquipmentName")
+            .and_then(non_blank)
+            .or_else(|| {
+                let allow_randomization = get_equipment_field(template, "AllowNameRandomization")
+                    .is_none_or(|v| v != "false");
+                if allow_randomization {
+                    let index = usize::try_from(self.name_index_base).ok()?;
+                    get_random_base_name(template, index)
+                } else {
+                    get_equipment_field(template, "EquipmentName")
+                }
+            })
+    }
+
+    pub fn forger_name(&self) -> Option<&str> {
+        if let Some(name) = self.user_forger_name.non_blank() {
+            return Some(name);
+        }
+        let template = self.template()?;
+        get_equipment_field(template, "UserForgerName")
+            .and_then(non_blank)
+            .or_else(|| get_equipment_field(template, "BaseForgerName"))
+    }
+
+    /// The saved description, else the template's.
+    pub fn display_description(&self) -> Option<&str> {
+        if let Some(description) = self.description.non_blank() {
+            return Some(description);
+        }
+        get_equipment_field(self.template()?, "EquipmentDescription")
+    }
+}
+
+/// Where an [`EquipmentInfo`] lives in a [`SaveFileInfo`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ItemLocation {
+    /// `heroes[hero].equipments[index]`
+    Hero(usize, usize),
+    /// `box_equipments[index]`
+    Box(usize),
+    /// `floor_equipments[index]`
+    Floor(usize),
+    /// `unknown_equipments[index]`
+    Unknown(usize),
+    /// `shop_sets[set].shop_equipment[index]`
+    ShopSet(usize, usize),
+    /// `shop_entries[index].equipment`
+    ShopEntry(usize),
+}
+
+impl ItemLocation {
+    /// The [`crate::SaveFileVisit`] path of the item.
+    pub fn path(&self) -> String {
+        match self {
+            ItemLocation::Hero(hero, index) => format!("heroes[{hero}].equipments[{index}]"),
+            ItemLocation::Box(index) => format!("box_equipments[{index}]"),
+            ItemLocation::Floor(index) => format!("floor_equipments[{index}]"),
+            ItemLocation::Unknown(index) => format!("unknown_equipments[{index}]"),
+            ItemLocation::ShopSet(set, index) => {
+                format!("shop_sets[{set}].shop_equipment[{index}]")
+            }
+            ItemLocation::ShopEntry(index) => format!("shop_entries[{index}].equipment"),
+        }
+    }
+}
+
+impl SaveFileInfo {
+    pub fn equipment(&self, location: ItemLocation) -> Option<&EquipmentInfo> {
+        match location {
+            ItemLocation::Hero(hero, index) => self.heroes.get(hero)?.equipments.get(index),
+            ItemLocation::Box(index) => self.box_equipments.get(index),
+            ItemLocation::Floor(index) => self.floor_equipments.get(index),
+            ItemLocation::Unknown(index) => self.unknown_equipments.get(index),
+            ItemLocation::ShopSet(set, index) => self.shop_sets.get(set)?.shop_equipment.get(index),
+            ItemLocation::ShopEntry(index) => self.shop_entries.get(index).map(|e| &e.equipment),
+        }
+    }
+
+    pub fn equipment_mut(&mut self, location: ItemLocation) -> Option<&mut EquipmentInfo> {
+        match location {
+            ItemLocation::Hero(hero, index) => self.heroes.get_mut(hero)?.equipments.get_mut(index),
+            ItemLocation::Box(index) => self.box_equipments.get_mut(index),
+            ItemLocation::Floor(index) => self.floor_equipments.get_mut(index),
+            ItemLocation::Unknown(index) => self.unknown_equipments.get_mut(index),
+            ItemLocation::ShopSet(set, index) => {
+                self.shop_sets.get_mut(set)?.shop_equipment.get_mut(index)
+            }
+            ItemLocation::ShopEntry(index) => {
+                self.shop_entries.get_mut(index).map(|e| &mut e.equipment)
             }
         }
     }
 
-    Ok(save_info)
+    /// Every equipment item with its location, in on-disk order.
+    pub fn all_equipment(&self) -> impl Iterator<Item = (ItemLocation, &EquipmentInfo)> {
+        fn indexed<'a>(
+            items: &'a [EquipmentInfo],
+            location: impl Fn(usize) -> ItemLocation + 'a,
+        ) -> impl Iterator<Item = (ItemLocation, &'a EquipmentInfo)> + 'a {
+            items.iter().enumerate().map(move |(i, e)| (location(i), e))
+        }
+
+        let heroes = self
+            .heroes
+            .iter()
+            .enumerate()
+            .flat_map(|(h, hero)| indexed(&hero.equipments, move |i| ItemLocation::Hero(h, i)));
+        let shop_sets = self.shop_sets.iter().enumerate().flat_map(|(s, set)| {
+            indexed(&set.shop_equipment, move |i| ItemLocation::ShopSet(s, i))
+        });
+        let shop_entries = self
+            .shop_entries
+            .iter()
+            .enumerate()
+            .map(|(i, entry)| (ItemLocation::ShopEntry(i), &entry.equipment));
+
+        heroes
+            .chain(indexed(&self.box_equipments, ItemLocation::Box))
+            .chain(indexed(&self.unknown_equipments, ItemLocation::Unknown))
+            .chain(indexed(&self.floor_equipments, ItemLocation::Floor))
+            .chain(shop_sets)
+            .chain(shop_entries)
+    }
 }
 
 const EXTRA_ITEM_INFO: &str = include_str!("./../item_default_info.txt");
@@ -499,16 +621,20 @@ fn extract_array_index(line: &str) -> Option<usize> {
     })
 }
 
-fn get_equipment_field(equipment_name: &str, field: &str) -> Option<String> {
+fn get_equipment_field(equipment_name: &str, field: &str) -> Option<&'static str> {
     EQUIPMENT_MAP
         .get(equipment_name)
         .and_then(|data| data.fields.get(field))
-        .cloned()
+        .map(String::as_str)
 }
 
-fn get_random_base_name(equipment_name: &str, index: usize) -> Option<String> {
+fn get_random_base_name(equipment_name: &str, index: usize) -> Option<&'static str> {
     EQUIPMENT_MAP
         .get(equipment_name)
         .and_then(|data| data.random_base_names.get(index))
-        .cloned()
+        .map(String::as_str)
+}
+
+fn non_blank(text: &str) -> Option<&str> {
+    (!text.is_empty() && text != " ").then_some(text)
 }
