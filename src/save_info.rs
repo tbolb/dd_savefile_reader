@@ -822,8 +822,8 @@ impl EquipmentInfo {
     pub fn get_size(&self) -> usize {
         let mut constants = 4;
 
-        constants += 1 * MAX_DAMAGEREDUCTIONS;
-        constants += 1 * MAX_DAMAGEREDUCTIONS;
+        constants += MAX_DAMAGEREDUCTIONS;
+        constants += MAX_DAMAGEREDUCTIONS;
         constants += 4 * MAX_LEVELUP_STATS;
         constants += 4 * MAX_LEVELUP_STATS;
 
@@ -835,11 +835,11 @@ impl EquipmentInfo {
 
         constants += 1;
         constants += 4 * 2;
-        constants += 1 * 4;
+        constants += 4;
 
-        constants += 1 * 3;
+        constants += 3;
 
-        constants += 1 * 2;
+        constants += 2;
 
         constants += 2 * 4;
 
@@ -847,7 +847,7 @@ impl EquipmentInfo {
 
         constants += 3 * 4;
 
-        constants += 2 * 1;
+        constants += 2;
 
         constants += 2 * 6;
 
@@ -875,7 +875,7 @@ impl EquipmentInfo {
                 .unwrap_or_default()
                 .len();
 
-        constants += 1 * 3;
+        constants += 3;
 
         constants += 4 * MAX_FEATURE_SLOTS;
 

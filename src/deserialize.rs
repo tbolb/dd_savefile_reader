@@ -104,7 +104,6 @@ pub fn read_string<R: Read + BufRead>(r: &mut R) -> Result<Option<String>> {
     let s = if utf16 {
         let buffer: Vec<u16> = buffer
             .chunks_exact(2)
-            .into_iter()
             .map(|a| u16::from_le_bytes([a[0], a[1]]))
             .collect();
 
