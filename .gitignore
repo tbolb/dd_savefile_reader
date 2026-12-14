@@ -2,3 +2,5 @@ uncompressed_save
 DunDefHeroes.dun
 plaintext
 target
+
+savefile_dumper/src/bin/update_item_info.rs
