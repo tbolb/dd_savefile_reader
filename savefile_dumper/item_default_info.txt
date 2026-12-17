@@ -1755,6 +1755,23 @@ HeroEquipment'CDT_GlassAccessories.AccessoryEquipment_Mask_Glass_Eternal'
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Glass Mask")
   UserEquipmentName=" "
   UserForgerName=" "
+HeroEquipment'CDT_SkullStaff.Equipment_SkullStaff'
+  AllowNameRandomization=false
+  BaseForgerName="Sconosciuto"
+  EquipmentDescription="Resurrecting skeletons or shooting skulls, it's all the same."
+  EquipmentName="Staff of the Necromancer"
+  RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Death's Hand")
+RandomBaseNames[1]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Dying Overture")
+RandomBaseNames[2]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Undying Sweep")
+RandomBaseNames[3]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Breath of Undeath")
+RandomBaseNames[4]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Warlock's Charge")
+RandomBaseNames[5]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Caterpillar")
+RandomBaseNames[6]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Grief Spike")
+RandomBaseNames[7]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Death Row")
+RandomBaseNames[8]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Vertebrate")
+RandomBaseNames[9]=(ValueThreshold=0.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Departure")
+  UserEquipmentName="Staff of the Necromancer"
+  UserForgerName=" "
 HeroEquipment'CliffCity_DLC_Weapons.HeroEquipment_LampGun'
   AllowNameRandomization=true
   BaseForgerName="Sconosciuto"
@@ -5858,7 +5875,7 @@ HeroEquipment'DunDef_CDT_Update7.MonkEquipment.HeroEquipment_NinjaPole'
 HeroEquipment'DunDef_CDT_Update7.MonkEquipment.HeroEquipment_SpartanSpear'
   AllowNameRandomization=false
   BaseForgerName="Sconosciuto"
-  EquipmentDescription="With Sekmet as my protector you do not stand a chance."
+  EquipmentDescription="With Sekhmet as my protector you do not stand a chance."
   EquipmentName="Spear of the New Kingdom"
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Cardboard Tube")
   UserEquipmentName="Spear of the New Kingdom"
@@ -11628,7 +11645,7 @@ HeroEquipment_Familiar_Melee'WW2Assets.Equipment.Familiars.NutCracker.HeroEquipm
   RandomBaseNames[0]=(ValueThreshold=-1000.0000000,PetValueThreshold=0.0000000,ArmorValueThreshold=0.0000000,StringValue="Nut Cracker")
   UserEquipmentName="Nut Cracker"
   UserForgerName=" "
-HeroEquipment_Familiar_Melee_TowerScaling'DunDef_CDT_SilentNight.Equipment.Familiar.jitb.HeroEquipment_Familiar_JITB'
+HeroEquipment_Familiar_Melee_TowerScaling'DunDef_CDT_SilentNight.Equipment.Familiar.JITB.HeroEquipment_Familiar_JITB'
   AllowNameRandomization=false
   BaseForgerName="Sconosciuto"
   EquipmentDescription="Pop goes the Weasel!"
